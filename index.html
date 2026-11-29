@@ -2,247 +2,187 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Wardrobe">
 <title>Wardrobe</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
- --bg:#09090b; --card:#111113; --card2:#18181b; --line:#1f1f23; --line2:#2a2a30;
- --txt:#f0ece4; --mid:#8a8378; --dim:#55504a; --dim2:#37342f;
- --gold:#c9a96e; --gold2:#d4a843;
- --grn:#4ade80; --blu:#38bdf8; --pur:#c084fc; --red:#ef4444; --org:#f97316;
-}
+:root{--bg:#000;--card:#131313;--card2:#1C1C1C;--line:#1F1F1F;--line2:#2E2E2E;--txt:#F4F2EE;--mid:#8F8B84;--dim:#55524D;--sand:#DCC7A3;--ink:#16130E;--warn:#E0A458;--bad:#E5675B;--good:#9BC49A}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.6;padding-bottom:70px}
-.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-.bebas{font-family:'Bebas Neue',sans-serif}
-.mono{font-family:'DM Mono',monospace}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--txt);font-family:'Hanken Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:16px;line-height:1.4;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;min-height:100vh;padding:env(safe-area-inset-top) 0 calc(110px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+svg{display:block;flex:none}
+.wrap{max-width:520px;margin:0 auto}
+.panel{display:none}.panel.on{display:block}
+.m{color:var(--mid)}.num{font-feature-settings:"tnum"}
+.hd{padding:20px 22px 16px}
+.hd .dt{font-size:14px;color:var(--mid);display:flex;justify-content:space-between;align-items:center;min-height:24px}
+.hd h1{font-size:28px;font-weight:600;letter-spacing:-.025em;line-height:1.12;margin-top:6px}
+.hd h1 span{color:var(--mid)}
+.link{color:var(--sand);font-size:14px;font-weight:600}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:22px;margin:0 14px 10px;padding:18px}
+.cd h2{font-size:17px;font-weight:600;letter-spacing:-.015em}
+.cd .sub{font-size:13px;color:var(--mid);margin-top:3px;line-height:1.5}
+.k{font-size:13px;color:var(--mid)}
+.big{font-size:30px;font-weight:500;letter-spacing:-.035em;line-height:1;font-feature-settings:"tnum";margin-top:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 14px 10px}
+.grid2 .cd{margin:0}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:2px}
+.four>div{padding:0 0 0 14px;border-left:1px solid var(--line)}.four>div:first-child{padding-left:0;border:0}
+.four .big{font-size:24px}
+.sec{font-size:13px;color:var(--mid);padding:14px 22px 8px;display:flex;justify-content:space-between}
 
-header{background:var(--card);border-bottom:1px solid var(--line);padding:30px 16px 0;text-align:center;position:relative;overflow:hidden}
-header::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(201,169,110,.07),transparent 62%)}
-header .eb{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.4em;color:var(--gold);text-transform:uppercase;position:relative}
-header h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,7vw,46px);letter-spacing:1px;margin-top:6px;position:relative;
- background:linear-gradient(135deg,var(--txt) 25%,var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-header .sb{font-family:'DM Mono',monospace;font-size:10px;color:var(--dim);letter-spacing:.1em;margin-top:4px;position:relative}
+/* chip rows */
+.filt{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 14px 12px}
+.filt::-webkit-scrollbar{display:none}
+.filt button,.chipb{height:38px;padding:0 16px;border-radius:19px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:500;color:var(--mid);white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+.filt button.on,.chipb.on{background:var(--txt);border-color:var(--txt);color:var(--ink);font-weight:600}
+.wrapc{display:flex;gap:8px;flex-wrap:wrap}
+.wrapc .chipb{background:var(--card2);border-color:transparent}
+.wrapc .chipb.on{background:var(--txt)}
 
-nav{position:sticky;top:0;z-index:60;background:rgba(9,9,11,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin-top:18px}
-.nv{max-width:1100px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;padding:0 8px}
-.nv::-webkit-scrollbar{display:none}
-nav button{background:none;border:none;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);padding:14px 12px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:.15s}
-nav button:hover{color:var(--mid)}
-nav button.on{color:var(--gold);border-bottom-color:var(--gold)}
+/* buttons */
+.btn{height:52px;border-radius:26px;background:var(--sand);color:var(--ink);font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:0 18px}
+.btn.alt{background:var(--card2);color:var(--txt)}
+.btn.sm{height:44px;font-size:15px}
+.btn2{height:40px;padding:0 16px;border-radius:20px;background:var(--card2);font-size:14px;font-weight:600;color:var(--txt);display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.btn2.sand{background:var(--sand);color:var(--ink)}
+.rnd{width:40px;height:40px;border-radius:20px;background:var(--card2);display:flex;align-items:center;justify-content:center;color:var(--txt)}
+.rnd.on{background:var(--sand);color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acts{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
 
-.pn{display:none;padding:24px 0 0}
-.pn.on{display:block;animation:f .25s ease}
-@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* outfit strip */
+.strip{display:flex;gap:6px}
+.tile{flex:1;aspect-ratio:3/4;border-radius:14px;overflow:hidden;position:relative;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);min-width:0}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile span{position:absolute;left:8px;bottom:7px;font-size:12px;font-weight:600;opacity:.7}
+.of h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.of .ps{margin-top:14px}
+.pl{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.pl:first-child{border:0;padding-top:0}
+.sw{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.pl .s{width:54px;color:var(--mid);font-size:13px;flex:none}
 
-/* HERO STATS */
-.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:20px}
-.hs{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
-.hs.big{background:linear-gradient(135deg,rgba(201,169,110,.1),rgba(201,169,110,.02));border-color:rgba(201,169,110,.3)}
-.hs .l{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:1.6px;color:var(--dim);margin-bottom:6px;text-transform:uppercase}
-.hs .v{font-family:'Bebas Neue',sans-serif;font-size:34px;line-height:1;color:var(--gold)}
-.hs .s{font-family:'DM Mono',monospace;font-size:9px;color:var(--dim);margin-top:5px;line-height:1.6}
+/* piece grid */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 14px 10px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;text-align:left;display:block;width:100%}
+.pc .im{aspect-ratio:1;position:relative;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.pc .im img{width:100%;height:100%;object-fit:cover}
+.pc .im .sw{position:absolute;left:12px;top:12px;width:18px;height:18px;box-shadow:0 0 0 2px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.25)}
+.pc .bd{padding:12px 14px 14px}
+.pc .nm{font-size:15px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .mt{font-size:13px;color:var(--mid);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .wr{font-size:13px;color:var(--sand);margin-top:6px}
+.pc .wr.idle{color:var(--warn)}.pc .wr.new{color:var(--mid)}
 
-.lb{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--gold);margin:26px 0 12px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.lb span{color:var(--dim);letter-spacing:.5px;text-transform:none;font-size:10px}
+/* lists */
+.li{display:flex;gap:12px;padding:13px 0;border-top:1px solid var(--line);align-items:flex-start}
+.li:first-of-type{border:0;padding-top:4px}
+.li .b{flex:1;min-width:0}
+.li .t{font-weight:600;font-size:15px}
+.li .x{font-size:13px;color:var(--mid);margin-top:3px;line-height:1.5}
+.li .r{text-align:right;flex:none}
+.gain{font-size:22px;font-weight:600;color:var(--sand);letter-spacing:-.02em;font-feature-settings:"tnum"}
+.links{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.lk{font-size:13px;font-weight:500;padding:6px 11px;border-radius:14px;background:var(--card2);color:var(--txt);display:inline-flex;align-items:center;gap:5px}
+.note p{font-size:14px;color:var(--mid);line-height:1.55;margin-top:6px}
+.note p b{color:var(--txt);font-weight:600}
+.empty{font-size:14px;color:var(--mid);text-align:center;padding:14px 8px 4px;line-height:1.6}
+.pill{font-size:12px;font-weight:600;padding:3px 9px;border-radius:10px;background:var(--card2);color:var(--mid);white-space:nowrap}
+.pill.sand{color:var(--sand)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--bad)}
+.tr{height:6px;border-radius:3px;background:#242424;margin-top:12px;overflow:hidden}
+.tr b{display:block;height:6px;border-radius:3px;background:var(--sand)}
 
-/* PIECES */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
-.pc{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;position:relative}
-.pc.dead{border-color:rgba(239,68,68,.3)}
-.pcimg{aspect-ratio:3/4;background:var(--card2);display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;overflow:hidden}
-.pcimg img{width:100%;height:100%;object-fit:cover}
-.pcimg .ph{font-size:22px;opacity:.25}
-.pcsw{position:absolute;top:8px;left:8px;width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35)}
-.pctype{position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.62);border-radius:20px;padding:2px 7px;font-size:12px;line-height:1.3}
-.pcx{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.6);border:none;color:var(--dim);width:22px;height:22px;border-radius:50%;cursor:pointer;font-size:13px;line-height:1}
-.pcx:hover{color:var(--red)}
-.pcb{padding:11px 12px}
-.pcn{font-size:12.5px;font-weight:500;line-height:1.3}
-.pcm{font-family:'DM Mono',monospace;font-size:8.5px;color:var(--dim);margin-top:4px;line-height:1.6}
-.pcw{font-family:'DM Mono',monospace;font-size:8.5px;color:var(--grn);margin-top:3px}
-.pcw.warn{color:var(--org)}
-.pcw.bad{color:var(--red)}
+/* forms */
+.fld{margin-top:16px}
+.fld>label,.lab{display:block;font-size:13px;color:var(--mid);margin-bottom:8px}
+.inp{width:100%;height:50px;border-radius:14px;background:var(--card2);border:1px solid transparent;padding:0 14px;font-size:16px;color:var(--txt);appearance:none;-webkit-appearance:none}
+.inp:focus{outline:none;border-color:var(--sand)}
+.inp::placeholder{color:var(--dim)}
+select.inp{background-image:linear-gradient(45deg,transparent 50%,#8F8B84 50%),linear-gradient(135deg,#8F8B84 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 14px) 22px;background-size:6px 6px;background-repeat:no-repeat}
+.sws{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.sws button{aspect-ratio:1;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);position:relative}
+.sws button.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--txt)}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 14px 10px}
+.mg .cd{margin:0;padding:14px}
+.mg input{width:100%;background:none;border:0;font-size:30px;font-weight:500;letter-spacing:-.03em;color:var(--txt);margin-top:4px;font-feature-settings:"tnum"}
+.mg input:focus{outline:none}.mg input::placeholder{color:var(--dim)}
+.size{font-size:26px;font-weight:600;color:var(--sand);letter-spacing:-.02em}
 
-/* OUTFIT */
-.of{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:9px}
-.of.fav{border-color:var(--gold)}
-.ofh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:11px}
-.ofn{font-family:'Bebas Neue',sans-serif;font-size:19px;line-height:1.1}
-.ofm{font-family:'DM Mono',monospace;font-size:8.5px;color:var(--dim);margin-top:3px}
-.ofa{display:flex;gap:5px;flex-shrink:0}
-.ofb{background:var(--card2);border:1px solid var(--line2);color:var(--dim);border-radius:6px;padding:6px 10px;font-family:'DM Mono',monospace;font-size:8.5px;letter-spacing:.08em;cursor:pointer;white-space:nowrap}
-.ofb:hover{border-color:var(--gold);color:var(--gold)}
-.ofb.on{background:var(--gold);color:#000;border-color:var(--gold);font-weight:700}
-.ofb.wear{border-color:rgba(74,222,128,.4);color:var(--grn)}
-.ofp{display:flex;flex-direction:column;gap:5px}
-.ofr{display:flex;align-items:center;gap:9px;padding:5px 0;border-bottom:1px solid var(--line);font-size:12px}
-.ofr:last-child{border-bottom:none}
-.ofd{width:9px;height:9px;border-radius:50%;flex-shrink:0;border:1px solid rgba(255,255,255,.18)}
-.ofs{font-family:'DM Mono',monospace;font-size:8px;color:var(--dim2);width:48px;flex-shrink:0;text-transform:uppercase;letter-spacing:.08em}
-.oflk{margin-left:auto;background:none;border:none;color:var(--dim2);cursor:pointer;font-size:11px;padding:2px 5px;flex-shrink:0}
-.oflk.on{color:var(--gold)}
+/* photo + detect */
+.shot{display:flex;gap:14px;align-items:stretch}
+.shot .ph{width:120px;aspect-ratio:3/4;border-radius:16px;background:var(--card2);border:1.5px dashed var(--line2);overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;color:var(--mid);position:relative}
+.shot .ph.has{border:0;cursor:crosshair}
+.shot .ph img{width:100%;height:100%;object-fit:cover}
+.shot .ph i{position:absolute;width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.6);transform:translate(-50%,-50%);pointer-events:none}
+.det{display:flex;align-items:center;gap:12px}
+.det .c{width:44px;height:44px;border-radius:14px;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.verdict{border-radius:16px;background:var(--card2);padding:14px;margin-top:16px;display:flex;gap:12px;align-items:center}
+.verdict .gain{flex:none;min-width:52px}
 
-/* GAP */
-.gap{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:14px 16px;margin-bottom:8px}
-.gaph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px;flex-wrap:wrap}
-.gapn{font-size:14px;font-weight:500}
-.gapv{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--grn);white-space:nowrap}
-.gapw{font-size:11.5px;color:var(--mid);line-height:1.75}
-.gapw b{color:var(--txt)}
-.gapb{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
-.gapc{font-family:'DM Mono',monospace;font-size:8px;background:var(--card2);border:1px solid var(--line2);border-radius:20px;padding:3px 9px;color:var(--dim)}
+/* sheet */
+#sheet{position:fixed;inset:0;background:var(--bg);z-index:70;overflow-y:auto;display:none;padding:env(safe-area-inset-top) 0 calc(40px + env(safe-area-inset-bottom))}
+#sheet.on{display:block}
+#sheet .in{max-width:520px;margin:0 auto}
+.sh{display:flex;justify-content:space-between;align-items:center;padding:14px 14px 4px}
+.sh .tt{font-size:17px;font-weight:600}
 
-/* FORMS */
-.frm{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:12px}
-.fr{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:9px}
-.fr input,.fr select{background:var(--card2);border:1px solid var(--line2);color:var(--txt);border-radius:7px;padding:10px 12px;font-family:'DM Mono',monospace;font-size:12px;flex:1;min-width:100px}
-.fr input:focus,.fr select:focus{outline:none;border-color:var(--gold)}
-.fr input::placeholder{color:var(--dim2)}
-.btn{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1.6px;background:var(--card2);border:1px solid var(--line2);color:var(--mid);padding:11px 18px;border-radius:7px;cursor:pointer;text-transform:uppercase}
-.btn:hover{border-color:var(--gold);color:var(--gold)}
-.btn.go{background:var(--gold);border-color:var(--gold);color:#000;font-weight:700}
-.btn.go:hover{opacity:.85;color:#000}
-.btn.gh{background:none}
+/* scanner */
+#scan{position:fixed;inset:0;background:#000;z-index:80;display:none}
+#scan.on{display:block}
+#scan video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#scan .ret{position:absolute;left:50%;top:44%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 2000px rgba(0,0,0,.28),inset 0 0 0 1px rgba(0,0,0,.5)}
+#scan .top{position:absolute;left:0;right:0;top:calc(14px + env(safe-area-inset-top));display:flex;justify-content:space-between;padding:0 14px;align-items:center}
+#scan .hint{font-size:14px;font-weight:600;background:rgba(0,0,0,.55);padding:8px 14px;border-radius:18px}
+#scan .bot{position:absolute;left:14px;right:14px;bottom:calc(22px + env(safe-area-inset-bottom));background:rgba(19,19,19,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid #2A2A2A;border-radius:26px;padding:16px;max-width:492px;margin:0 auto}
 
-.sw{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px}
-.swb{width:28px;height:28px;border-radius:7px;border:2px solid transparent;cursor:pointer;position:relative}
-.swb.on{border-color:var(--txt);transform:scale(1.1)}
-
-/* ADD PHOTO + DETECT */
-.addphoto{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap}
-.addthumb{width:96px;height:120px;flex-shrink:0;border-radius:10px;background:var(--card2);border:1.5px dashed var(--line2);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;position:relative;transition:.15s}
-.addthumb:hover{border-color:var(--gold)}
-.addthumb img{width:100%;height:100%;object-fit:cover}
-.addthumb .ph{font-size:26px;opacity:.35}
-.addtag{font-family:'DM Mono',monospace;font-size:7px;letter-spacing:1.4px;color:var(--dim);margin-top:8px}
-.detbox{background:var(--card2);border:1px solid var(--line2);border-radius:9px;padding:12px;min-height:56px;display:flex;align-items:center;gap:11px;font-size:12px}
-.detsw{width:34px;height:34px;border-radius:8px;border:1.5px solid rgba(255,255,255,.2);flex-shrink:0}
-.detname{font-family:'Bebas Neue',sans-serif;font-size:22px;line-height:1;color:var(--gold)}
-.detsub{font-family:'DM Mono',monospace;font-size:8.5px;color:var(--dim);margin-top:3px}
-.gchips{display:flex;gap:6px;flex-wrap:wrap}
-.gchip{display:inline-flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:10px;background:var(--bg);border:1.5px solid var(--line2);color:var(--mid);padding:6px 11px 6px 6px;border-radius:20px;cursor:pointer}
-.gchip span{width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,.2)}
-.gchip.on{border-color:var(--gold);color:var(--gold);background:rgba(201,169,110,.08)}
-.quick{display:flex;gap:6px;flex-wrap:wrap}
-.qk{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.05em;background:var(--card2);border:1px solid var(--line2);color:var(--mid);padding:8px 12px;border-radius:20px;cursor:pointer}
-.qk:hover{border-color:var(--gold);color:var(--gold)}
-
-/* WISHLIST */
-.pcw.wish{color:var(--blu)}
-.pcactions{display:flex;gap:5px;padding:0 12px 11px}
-.pcbtn{flex:1;font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.06em;background:var(--card2);border:1px solid var(--line2);color:var(--dim);padding:7px 4px;border-radius:6px;cursor:pointer;text-align:center;text-transform:uppercase}
-.pcbtn:hover{border-color:var(--gold);color:var(--gold)}
-.pcbtn.go{border-color:rgba(74,222,128,.4);color:var(--grn)}
-.pclink{position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,.6);border:none;color:var(--gold);width:22px;height:22px;border-radius:50%;font-size:11px;display:flex;align-items:center;justify-content:center}
-.wcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:9px;display:flex;gap:13px}
-.wthumb{width:74px;height:92px;flex-shrink:0;border-radius:9px;background:var(--card2);overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
-.wthumb img{width:100%;height:100%;object-fit:cover}
-.wbody{flex:1;min-width:0}
-
-/* MEASURE */
-.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px}
-.mi{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:12px}
-.mi .l{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:1.4px;color:var(--dim);text-transform:uppercase;margin-bottom:5px}
-.mi input{width:100%;background:var(--bg);border:1px solid var(--line2);color:var(--gold);border-radius:6px;padding:8px;font-family:'Bebas Neue',sans-serif;font-size:22px;text-align:center}
-.mi input:focus{outline:none;border-color:var(--gold)}
-.mi .h{font-size:10px;color:var(--dim);margin-top:6px;line-height:1.6}
-
-.bs{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.bsn{font-size:13.5px;font-weight:500}
-.bsw{font-size:11px;color:var(--mid);margin-top:3px;line-height:1.7}
-.bsz{font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--gold);flex-shrink:0;line-height:1}
-.bsl{font-family:'DM Mono',monospace;font-size:7.5px;color:var(--dim);text-align:center;letter-spacing:.5px}
-
-/* CARDS */
-.cd{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px;margin-bottom:9px}
-.cd.gl{border-left:3px solid var(--gold)}
-.cdh{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:.3px}
-.cds{font-size:11.5px;color:var(--mid);line-height:1.8;margin-top:5px}
-.cds b{color:var(--txt)}
-.cdt{font-family:'DM Mono',monospace;font-size:9px;color:var(--gold);margin-top:8px;letter-spacing:.06em}
-
-.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:12px;color:var(--mid);line-height:1.85;margin-bottom:12px}
-.note b{color:var(--txt)}
-.note.gd{border-color:rgba(201,169,110,.3);background:rgba(201,169,110,.03)}
-.emp{background:var(--card);border:1px dashed var(--line2);border-radius:11px;padding:26px 18px;text-align:center;font-size:12.5px;color:var(--dim);line-height:1.9}
-.emp b{color:var(--txt)}
-
-.chip{display:inline-flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:9px;background:var(--card2);border:1px solid var(--line2);border-radius:20px;padding:4px 10px 4px 5px;color:var(--mid)}
-.chip span{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.18);display:inline-block}
-.pill{display:inline-block;font-family:'DM Mono',monospace;font-size:7.5px;letter-spacing:.14em;padding:3px 8px;border-radius:20px;text-transform:uppercase;border:1px solid}
-.pill.own{color:var(--grn);border-color:var(--grn)}
-.pill.buy{color:var(--gold);border-color:var(--gold)}
-.pill.inv{color:var(--red);border-color:var(--red)}
-
-table{width:100%;border-collapse:collapse;font-size:12px}
-th{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:1.4px;color:var(--gold);text-transform:uppercase;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line2)}
-td{padding:9px 10px;border-bottom:1px solid var(--line);color:var(--mid)}
-td:first-child{color:var(--txt)}
-tr:last-child td{border-bottom:none}
-
+/* tab bar + toast */
+.tb{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);height:60px;border-radius:30px;background:rgba(26,26,26,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid #2A2A2A;display:flex;align-items:center;gap:2px;padding:0 7px;z-index:50;max-width:calc(100vw - 20px)}
+.tb button{height:46px;min-width:50px;border-radius:23px;display:flex;align-items:center;justify-content:center;gap:7px;color:#77736D;padding:0 13px;font-size:14px;font-weight:600;transition:background .2s,color .2s}
+.tb button span{display:none}
+.tb button.on{background:var(--txt);color:var(--ink);padding:0 16px}
+.tb button.on span{display:inline}
+.fab{position:fixed;right:max(16px,calc(50% - 244px));bottom:calc(92px + env(safe-area-inset-bottom));height:54px;padding:0 20px 0 16px;border-radius:27px;background:var(--sand);color:var(--ink);font-weight:600;display:flex;align-items:center;gap:8px;z-index:49;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.toast{position:fixed;left:50%;bottom:calc(160px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:var(--txt);color:var(--ink);font-size:14px;font-weight:600;padding:12px 18px;border-radius:24px;z-index:90;transition:opacity .2s,transform .2s;max-width:88vw;text-align:center;display:flex;gap:14px;align-items:center}
+.toast.show{opacity:1;transform:translateX(-50%);pointer-events:auto}
+.toast.bad{background:var(--bad);color:#fff}
+.toast button{font-weight:600;text-decoration:underline}
 input[type=file]{display:none}
-.tst{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(150%);background:var(--gold);color:#000;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;padding:11px 20px;border-radius:100px;z-index:99;transition:transform .28s;font-weight:700}
-.tst.on{transform:translateX(-50%) translateY(0)}
-a{color:var(--gold);text-decoration:none}
-a:hover{text-decoration:underline}
-footer{text-align:center;padding:34px 16px 0;font-family:'DM Mono',monospace;font-size:8px;color:var(--dim2);letter-spacing:.2em;line-height:2.4;text-transform:uppercase}
+:focus-visible{outline:2px solid var(--sand);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="eb">Your Personal Stylist</div>
-  <h1>THE WARDROBE</h1>
-  <div class="sb">CLOSET · OUTFITS · FIT · COLOR · CARE · SAN ANTONIO</div>
-</header>
-
-<nav><div class="nv">
-  <button class="on" data-t="closet">Closet</button>
-  <button data-t="outfits">Outfits</button>
-  <button data-t="wish">Wishlist</button>
-  <button data-t="next">Next Buy</button>
-  <button data-t="fit">Your Fit</button>
-  <button data-t="color">Color Guide</button>
-  <button data-t="basics">10 Basics</button>
-  <button data-t="shop">Online Shops</button>
-  <button data-t="brands">Brands</button>
-  <button data-t="stores">SA Stores</button>
-  <button data-t="care">Care</button>
-  <button data-t="sales">Sale Watch</button>
-  <button data-t="rules">Rules</button>
-</div></nav>
-
 <div class="wrap">
-  <div class="pn on" id="closet"></div>
-  <div class="pn" id="outfits"></div>
-  <div class="pn" id="wish"></div>
-  <div class="pn" id="next"></div>
-  <div class="pn" id="fit"></div>
-  <div class="pn" id="color"></div>
-  <div class="pn" id="basics"></div>
-  <div class="pn" id="shop"></div>
-  <div class="pn" id="brands"></div>
-  <div class="pn" id="stores"></div>
-  <div class="pn" id="care"></div>
-  <div class="pn" id="sales"></div>
-  <div class="pn" id="rules"></div>
+  <div class="panel on" id="closet"></div>
+  <div class="panel" id="outfits"></div>
+  <div class="panel" id="shop"></div>
+  <div class="panel" id="fit"></div>
+  <div class="panel" id="more"></div>
 </div>
-
-<input type="file" id="pf" accept="image/*">
+<button class="fab" id="fab" data-a="addopen"></button>
+<nav class="tb" id="tb" aria-label="Sections"></nav>
+<div id="sheet"><div class="in" id="sheetin"></div></div>
+<div id="scan"><video id="vid" playsinline muted autoplay></video><div class="ret"></div>
+  <div class="top"><span class="hint">Fill the circle with the fabric</span><button class="rnd" data-a="scanclose" aria-label="Close camera" id="scanx"></button></div>
+  <div class="bot"><div class="det"><span class="c" id="sc-c"></span><div style="flex:1"><div style="font-weight:600;font-size:17px" id="sc-n">Reading</div><div class="k" id="sc-s">Hold steady</div></div></div><button class="btn" style="margin-top:14px" data-a="scanshoot" id="scanbtn"></button></div></div>
 <input type="file" id="cf" accept="image/*">
-<div class="tst" id="tst"></div>
-<footer>Fit over brand, every time · Get measured, then shop<br>10 right pieces beats 40 wrong ones</footer>
+<input type="file" id="impf" accept="application/json,.json">
+<div class="toast" id="toast" role="status"></div>
 
 <script>
-/* ═══════════════════════════════════════════════════════════════
-   WARDROBE ENGINE
-   Color matching runs off the Michael 84 grid.
-   Outfit generation is combinatorial, filtered by every rule in
-   the guide: belt=boot, wide bottom needs slim top, warm stays
-   with warm, formality levels must overlap.
-   ═══════════════════════════════════════════════════════════════ */
+/* Wardrobe v3. Same outfit engine and same saved data (wd1) as the live app. New interface. */
+const IC={"check":"<path d=\"M20 6 9 17l-5-5\" />","shuffle":"<path d=\"m18 14 4 4-4 4\" /><path d=\"m18 2 4 4-4 4\" /><path d=\"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22\" /><path d=\"M2 6h1.972a4 4 0 0 1 3.6 2.2\" /><path d=\"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45\" />","heart":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\" />","plus":"<path d=\"M5 12h14\" /><path d=\"M12 5v14\" />","scan":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\" /><path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" /><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" /><path d=\"M7 12h10\" />","right":"<path d=\"m9 18 6-6-6-6\" />","out":"<path d=\"M7 7h10v10\" /><path d=\"M7 17 17 7\" />","down":"<path d=\"M12 15V3\" /><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /><path d=\"m7 10 5 5 5-5\" />","up":"<path d=\"M12 3v12\" /><path d=\"m17 8-5-5-5 5\" /><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />","x":"<path d=\"M18 6 6 18\" /><path d=\"m6 6 12 12\" />","cam":"<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\" /><circle cx=\"12\" cy=\"13\" r=\"3\" />","img":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /><circle cx=\"9\" cy=\"9\" r=\"2\" /><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />","trash":"<path d=\"M10 11v6\" /><path d=\"M14 11v6\" /><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /><path d=\"M3 6h18\" /><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />","shirt":"<path d=\"M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z\" />","layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" /><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" /><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" />","bag":"<path d=\"M16 10a4 4 0 0 1-8 0\" /><path d=\"M3.103 6.034h17.794\" /><path d=\"M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z\" />","ruler":"<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\" /><path d=\"m14.5 12.5 2-2\" /><path d=\"m11.5 9.5 2-2\" /><path d=\"m8.5 6.5 2-2\" /><path d=\"m17.5 15.5 2-2\" />","more":"<circle cx=\"12\" cy=\"12\" r=\"1\" /><circle cx=\"19\" cy=\"12\" r=\"1\" /><circle cx=\"5\" cy=\"12\" r=\"1\" />"};
+const ico=(n,s,w)=>'<svg width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(w||1.8)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[n]+'</svg>';
 const V='wd1';
 const L=(k,d)=>{try{const r=localStorage.getItem(V+'_'+k);return r?JSON.parse(r):d;}catch(e){return d;}};
 const S=(k,v)=>{try{localStorage.setItem(V+'_'+k,JSON.stringify(v));return 1;}catch(e){return 0;}};
@@ -316,54 +256,6 @@ function topColors(r,g,b,n){
   }).sort((a,b)=>a.d-b.d).slice(0,n||3);
 }
 /* sample the centre patch, white-balance off the brightest neutral pixels, return ranked guesses */
-function detectFromImage(im){
-  const c=document.createElement('canvas'),S=140;c.width=S;c.height=S;
-  const ctx=c.getContext('2d');
-  const side=Math.min(im.width,im.height);
-  const sx=(im.width-side)/2, sy=(im.height-side)/2;
-  ctx.drawImage(im,sx,sy,side,side,0,0,S,S);
-  const d=ctx.getImageData(0,0,S,S).data;
-
-  /* pass 1: find a white reference from the brightest near-neutral pixels
-     (they should read as pure white; the cast tells us the lighting) */
-  let wr=0,wg=0,wb=0,wn=0,bestLum=0;
-  for(let i=0;i<d.length;i+=4){
-    const R=d[i],G=d[i+1],B=d[i+2];
-    const mx=Math.max(R,G,B),mn=Math.min(R,G,B);
-    if(mx<170)continue;                 // only bright pixels
-    if(mx-mn>40)continue;               // only near-neutral (not a saturated colour)
-    const lum=R+G+B;
-    if(lum>bestLum-90){ wr+=R;wg+=G;wb+=B;wn++; if(lum>bestLum)bestLum=lum; }
-  }
-  /* gain factors — normalise the reference toward neutral grey */
-  let gr=1,gg=1,gb=1;
-  if(wn>4){
-    const ar=wr/wn,ag=wg/wn,ab=wb/wn,avg=(ar+ag+ab)/3;
-    gr=avg/ar; gg=avg/ag; gb=avg/ab;
-    /* clamp so a wild reference can't over-correct */
-    gr=Math.min(1.35,Math.max(0.75,gr));
-    gg=Math.min(1.35,Math.max(0.75,gg));
-    gb=Math.min(1.35,Math.max(0.75,gb));
-  }
-
-  /* pass 2: average the central 50%, skip background, apply white balance */
-  let r=0,g=0,b=0,n=0;
-  const lo=S*0.25|0, hi=S*0.75|0;
-  for(let y=lo;y<hi;y++)for(let x=lo;x<hi;x++){
-    const i=(y*S+x)*4;
-    let R=d[i]*gr,G=d[i+1]*gg,B=d[i+2]*gb;
-    R=Math.min(255,R);G=Math.min(255,G);B=Math.min(255,B);
-    const mx=Math.max(R,G,B),mn=Math.min(R,G,B);
-    if(mx>248&&mn>240)continue;         // paper-white background
-    if(mx<8)continue;                   // pure black shadow
-    r+=R;g+=G;b+=B;n++;
-  }
-  if(!n){n=1;r=d[0]*gr;g=d[1]*gg;b=d[2]*gb;}
-  r=Math.round(r/n);g=Math.round(g/n);b=Math.round(b/n);
-  const ranked=topColors(r,g,b,3);
-  return {rgb:[r,g,b],color:ranked[0].c,ranked:ranked,balanced:(wn>4)};
-}
-
 /* ── BRAND SIZING ── */
 const BR={
 "Zara":{f:"slim",n:"Runs slim and short. Size up if you are between sizes or carry any shoulder width."},
@@ -407,24 +299,24 @@ const FORM=["","Casual","Smart Casual","Dressy"];
    bottoms: which bottom kinds it is allowed with (strict rules)
    A dress shoe never with shorts; a sandal/clog never with trousers. */
 const SHOES={
-  sneaker_retro:{n:"Retro / Court Sneaker",form:[1,2],bottoms:["jean","chino","trouser","short"],ex:"Nike Killshot, Samba, Stan Smith",ic:"👟"},
-  sneaker_chunky:{n:"Chunky / Skater Sneaker",form:[1],bottoms:["jean","chino","short"],ex:"chunky white skaters, dad shoes",ic:"👟"},
-  boot_work:{n:"Work / Rugged Boot",form:[1,2],bottoms:["jean","chino","trouser"],ex:"Timberland originals, hikers",ic:"🥾"},
-  boot_chelsea:{n:"Chelsea / Ankle Boot",form:[2,3],bottoms:["jean","chino","trouser"],ex:"suede chelsea, leather ankle boot",ic:"🥾"},
-  boot_dress:{n:"Leather Dress Boot",form:[2,3],bottoms:["jean","chino","trouser"],ex:"lace-up dress boot, cap-toe boot",ic:"🥾"},
-  loafer_penny:{n:"Penny / Horsebit Loafer",form:[2,3],bottoms:["chino","trouser","jean"],ex:"penny loafer, Gucci horsebit",ic:"🥿"},
-  loafer_chunky:{n:"Chunky / Tassel Loafer",form:[2,3],bottoms:["chino","trouser","jean"],ex:"chunky tassel loafer, lug loafer",ic:"🥿"},
-  dress:{n:"Dress Shoe",form:[3],bottoms:["trouser","chino"],ex:"Aldo pointed-toe, oxford, derby",ic:"👞"},
-  sandal:{n:"Sandal",form:[1],bottoms:["short","jean"],ex:"Birkenstock Arizona, slides",ic:"🩴"},
-  clog:{n:"Clog / Mule",form:[1],bottoms:["jean","chino","short"],ex:"Birkenstock Boston, leather clog",ic:"🥿"}
+  sneaker_retro:{n:"Retro / Court Sneaker",form:[1,2],bottoms:["jean","chino","trouser","short"],ex:"Nike Killshot, Samba, Stan Smith"},
+  sneaker_chunky:{n:"Chunky / Skater Sneaker",form:[1],bottoms:["jean","chino","short"],ex:"chunky white skaters, dad shoes"},
+  boot_work:{n:"Work / Rugged Boot",form:[1,2],bottoms:["jean","chino","trouser"],ex:"Timberland originals, hikers"},
+  boot_chelsea:{n:"Chelsea / Ankle Boot",form:[2,3],bottoms:["jean","chino","trouser"],ex:"suede chelsea, leather ankle boot"},
+  boot_dress:{n:"Leather Dress Boot",form:[2,3],bottoms:["jean","chino","trouser"],ex:"lace-up dress boot, cap-toe boot"},
+  loafer_penny:{n:"Penny / Horsebit Loafer",form:[2,3],bottoms:["chino","trouser","jean"],ex:"penny loafer, Gucci horsebit"},
+  loafer_chunky:{n:"Chunky / Tassel Loafer",form:[2,3],bottoms:["chino","trouser","jean"],ex:"chunky tassel loafer, lug loafer"},
+  dress:{n:"Dress Shoe",form:[3],bottoms:["trouser","chino"],ex:"Aldo pointed-toe, oxford, derby"},
+  sandal:{n:"Sandal",form:[1],bottoms:["short","jean"],ex:"Birkenstock Arizona, slides"},
+  clog:{n:"Clog / Mule",form:[1],bottoms:["jean","chino","short"],ex:"Birkenstock Boston, leather clog"}
 };
-/* bottom kinds — inferred from a bottom's fit/name, or set manually */
+/* bottom kinds, inferred from a bottom's fit/name, or set manually */
 const BOTTOMS={trouser:"Trousers",chino:"Chinos",jean:"Jeans",short:"Shorts"};
 
 /* ── THE 10 BASICS (+3 from the brand guide) ── */
 const BASICS=[
 {id:"b1",n:"Pleated Trousers",slot:"bottom",cols:["charcoal","black","beige","cream"],form:[2,3],price:70,fit:"wide",
- why:"The anchor of the whole wardrobe. Goes with boots, sneakers, and loafers — casual or dressed up.",
+ why:"The anchor of the whole wardrobe. Goes with boots, sneakers, and loafers, casual or dressed up.",
  tip:"Start with charcoal or black. They pair with literally everything you own. Sand or beige second.",
  buy:[["ZARA","Relaxed Fit Pleated Pants","$69.90","https://www.zara.com/us/en/relaxed-fit-pleated-pants-p00706950.html"],["MANGO","Flowing Pleated Pants","$69.99","https://shop.mango.com/us/en/c/men/trousers"]]},
 {id:"b2",n:"Leather Boots",slot:"shoe",cols:["black","brown","cognac"],form:[2,3],price:190,fit:"-",
@@ -438,7 +330,7 @@ const BASICS=[
 {id:"b4",n:"Leather Jacket",slot:"layer",cols:["black"],form:[1,2],price:170,fit:"slim",
  why:"The piece that makes every fit look intentional. Even a tee and jeans looks styled under leather.",
  tip:"Black only for your first one. No exceptions. It goes with everything you already own.",
- buy:[["MANGO","Nappa Leather Jacket","$239 (was $399)","https://shop.mango.com/us/en/c/men/jackets/leather_b2708136"],["All Saints","Kushiro Biker","$349 — wait for sale","https://www.allsaints.com/collections/mens-leather-jackets"]]},
+ buy:[["MANGO","Nappa Leather Jacket","$239 (was $399)","https://shop.mango.com/us/en/c/men/jackets/leather_b2708136"],["All Saints","Kushiro Biker","$349, wait for sale","https://www.allsaints.com/collections/mens-leather-jackets"]]},
 {id:"b5",n:"Black Hoodie",slot:"layer",cols:["black"],form:[1],price:40,fit:"reg",
  why:"The best casual layer. Over a henley, under a leather jacket, with jeans or trousers.",
  tip:"Zero logo, zero design. Plain black only. The cleaner it is, the more it pairs.",
@@ -452,16 +344,16 @@ const BASICS=[
  tip:"Fitted means it follows the body without being tight. Shoulder definition visible, no pull at the chest.",
  buy:[["Uniqlo","Supima Cotton Crew","$19.90-29.90","https://www.uniqlo.com/us/en/men/tops/t-shirts"],["Everlane","Essential Organic Crew","$35-45","https://www.everlane.com/collections/mens-tshirts"]]},
 {id:"b8",n:"White Sneakers",slot:"shoe",cols:["white"],form:[1,2],price:95,fit:"-",
- why:"The casual shoe of the wardrobe. Jeans, trousers, hoodies — anything relaxed.",
+ why:"The casual shoe of the wardrobe. Jeans, trousers, hoodies, anything relaxed.",
  tip:"Keep them clean. White sneakers look expensive clean and cheap dirty. There is no middle ground.",
  buy:[["Adidas","Stan Smith","$90 ($50-65 at Rack)","https://www.adidas.com/us/stan-smith-shoes"],["Veja","V-10 Leather","$160","https://www.veja-store.com/en_us/v-10-leather-extra-white-extra-white"]]},
 {id:"b9",n:"Belt",slot:"belt",cols:["black","brown","cognac"],form:[1,2,3],price:40,fit:"-",
- why:"Finishes trousers and jeans. Do not skip it — an unfinished waistband reads as unfinished.",
+ why:"Finishes trousers and jeans. Do not skip it, an unfinished waistband reads as unfinished.",
  tip:"The belt matches the boot. Black boots means black belt. Brown boots means brown belt. No exceptions.",
  buy:[["ZARA","Leather Belt","$29.90-39.90","https://www.zara.com/us/en/man-accessories-belts-l818.html"],["Nordstrom Rack","Fossil / CK Leather","$25-40","https://www.nordstromrack.com/"]]},
 {id:"b10",n:"Denim Jeans",slot:"bottom",cols:["navy","black","blue"],form:[1,2],price:80,fit:"slim",
  why:"Foundation of casual. Dark wash is dressier, medium is everyday. Slim or straight, not skinny.",
- tip:"Dark indigo first. It is the most versatile — casual with sneakers, dressy with boots.",
+ tip:"Dark indigo first. It is the most versatile, casual with sneakers, dressy with boots.",
  buy:[["MANGO","Jan Slim Fit","$69.99","https://shop.mango.com/us/en/p/men/jeans/slim/jan-slim-fit-jeans_77040595"],["ZARA","Slim Stretch - Dark Blue","$49.90-69.90","https://www.zara.com/us/en/man-jeans-l838.html"]]},
 {id:"b11",n:"Henley LS",slot:"top",cols:["white","black","cream","charcoal"],form:[1,2],price:60,fit:"slim",
  why:"Casual-elevated layering. Solo, under a leather jacket, or under an open button-up.",
@@ -474,16 +366,16 @@ const BASICS=[
 {id:"b13",n:"Cardigan",slot:"layer",cols:["camel","cream","charcoal","black"],form:[1,2],price:55,fit:"reg",
  why:"Over a tee, over a shirt, or under a leather jacket. The most versatile outer layer short of a jacket.",
  tip:"Camel is the most versatile. Layer it open over a white tee for the warm-neutral look.",
- buy:[["Uniqlo","Merino Blend Cardigan","$49.90","https://www.uniqlo.com/us/en/men/tops/sweaters-knitwear"],["All Saints","Raven Cardigan","$159 — sale to $95","https://www.allsaints.com/collections/mens-knitwear"]]}
+ buy:[["Uniqlo","Merino Blend Cardigan","$49.90","https://www.uniqlo.com/us/en/men/tops/sweaters-knitwear"],["All Saints","Raven Cardigan","$159, sale to $95","https://www.allsaints.com/collections/mens-knitwear"]]}
 ];
 const B_=id=>BASICS.filter(x=>x.id===id)[0];
 
 /* ── CARE ── */
 const CARE=[
 {c:"Leather Boots",d:90,w:"Condition with leather balm. Wipe the dust and salt off first, let it dry fully, work the balm in with a cloth, buff after twenty minutes.",y:"Leather dries and cracks. A $190 boot conditioned quarterly lasts five years or more. Neglected, it is dead in two."},
-{c:"Leather Jacket",d:180,w:"Condition twice a year. Never hang it on a wire hanger — use a broad wooden one or it warps the shoulders permanently.",y:"This is the piece that makes every outfit look intentional. Treat it like the investment it is."},
+{c:"Leather Jacket",d:180,w:"Condition twice a year. Never hang it on a wire hanger, use a broad wooden one or it warps the shoulders permanently.",y:"This is the piece that makes every outfit look intentional. Treat it like the investment it is."},
 {c:"White Sneakers",d:7,w:"Wipe after every wear. Deep clean weekly with mild soap and a soft brush, air dry away from heat. Never the washing machine.",y:"White sneakers look expensive clean and cheap dirty. There is no middle ground, and the whole outfit rides on it."},
-{c:"Denim",d:0,w:"Wash cold, inside out, hang dry. Every five to ten wears, not every wear.",y:"Every wash fades and weakens the fabric. Dark indigo is the most versatile wash you own — protect it."},
+{c:"Denim",d:0,w:"Wash cold, inside out, hang dry. Every five to ten wears, not every wear.",y:"Every wash fades and weakens the fabric. Dark indigo is the most versatile wash you own, protect it."},
 {c:"Sweaters & Knit",d:0,w:"Fold, never hang. Hanging stretches the shoulders permanently. De-pill with a fabric shaver.",y:"Merino is worth the money, but only if it keeps its shape."},
 {c:"Oxford Shirts",d:0,w:"Wash cold, hang dry, iron or steam the collar. A limp collar kills the whole look.",y:"The collar is the structural element. It is what separates a shirt from a t-shirt with buttons."},
 {c:"Belt",d:180,w:"Condition it alongside your boots. Same leather, same treatment, same day.",y:"It is in every outfit with trousers, and it cracks first at the fold."}
@@ -493,7 +385,7 @@ const CARE=[
 const SALE=[
 {i:"Leather Jacket",b:"All Saints",f:349,t:110,w:"allsaints.com",n:"Drops to $90-110 on sale regularly. There is no reason to ever pay full."},
 {i:"Leather Jacket",b:"Mango Nappa",f:399,t:240,w:"La Cantera",n:"Already marked down to $239. Real leather at that price is the buy."},
-{i:"Oxford Shirt",b:"Ralph Lauren",f:89,t:45,w:"Nordstrom Rack — The Rim",n:"RL lands at Rack constantly at 40-60% off. Check weekly."},
+{i:"Oxford Shirt",b:"Ralph Lauren",f:89,t:45,w:"Nordstrom Rack, The Rim",n:"RL lands at Rack constantly at 40-60% off. Check weekly."},
 {i:"Henley",b:"Banana Republic",f:75,t:45,w:"bananarepublic.com",n:"Banana runs 40% off almost continuously. Never pay list."},
 {i:"White Sneakers",b:"Adidas Stan Smith",f:90,t:55,w:"Nordstrom Rack",n:"Rack gets Stan Smiths at $50-65."},
 {i:"Cardigan",b:"All Saints Raven",f:159,t:95,w:"allsaints.com",n:"The 40% off sale brings it to $90-110."},
@@ -541,7 +433,7 @@ function valid(o){
   }
   if(o.belt&&isBootShoe(s)&&o.belt.c!==s.c)return 0;       // belt = boot
   if(b.fit==='wide'&&t.fit!=='slim')return 0;              // wide bottom, slim top
-  /* formality intersection — shoe uses its type range */
+  /* formality intersection, shoe uses its type range */
   let lv=t.form.slice();
   [b,s,o.layer,o.belt].forEach(p=>{if(!p)return;const pf=(p===s)?shoeForm(s):p.form;lv=lv.filter(x=>pf.indexOf(x)>-1);});
   if(!lv.length)return 0;
@@ -578,390 +470,17 @@ const wears=p=>(p.wears||[]).length;
 const cpw=p=>{const n=wears(p);return n?p.price/n:p.price;};
 const lastWear=p=>{const w=p.wears||[];return w.length?w[w.length-1]:null;};
 const daysSince=d=>d?Math.floor((new Date()-new Date(d+'T00:00:00'))/86400000):null;
-const today=()=>new Date().toISOString().slice(0,10);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 
-/* ── RENDER: CLOSET ── */
-function rCloset(){
-  const o=gen(W.closet);
-  const spent=W.closet.reduce((a,b)=>a+b.price,0);
-  const dead=W.closet.filter(p=>{const d=daysSince(lastWear(p));return d===null?false:d>60;});
-  let h='';
-  h+='<div class="hero">';
-  h+='<div class="hs big"><div class="l">Outfits you can build</div><div class="v">'+o.length+'</div><div class="s">from '+W.closet.length+' piece'+(W.closet.length===1?'':'s')+'</div></div>';
-  h+='<div class="hs"><div class="l">Invested</div><div class="v" style="color:var(--txt)">$'+spent+'</div><div class="s">'+(o.length?'$'+(spent/o.length).toFixed(2)+' per outfit':'no outfits yet')+'</div></div>';
-  h+='<div class="hs"><div class="l">Total wears</div><div class="v" style="color:var(--grn)">'+W.closet.reduce((a,b)=>a+wears(b),0)+'</div><div class="s">logged from outfits</div></div>';
-  h+='<div class="hs"><div class="l">Unworn 60+ days</div><div class="v" style="color:'+(dead.length?'var(--red)':'var(--dim)')+'">'+dead.length+'</div><div class="s">'+(dead.length?'dead weight in the closet':'nothing gathering dust')+'</div></div>';
-  h+='<div class="hs"><div class="l">On the wishlist</div><div class="v" style="color:var(--blu)">'+W.wish.length+'</div><div class="s">'+(W.wish.length?'waiting to be bought':'nothing saved yet')+'</div></div>';
-  h+='</div>';
-
-  if(!W.closet.length){
-    h+='<div class="note gd"><b>Start here.</b> Add what you already own, then add what you buy. The moment you have a top, a bottom, and a shoe that all match on the color grid, the Outfits tab lights up. Every piece after that multiplies — the tenth piece is worth twelve outfits, the first is worth zero. That is what a capsule wardrobe actually means, and this app proves it with numbers instead of asserting it.</div>';
-  }
-
-  /* ADD FORM — free-form first, camera colour detect, 10-basics as quick sub-option */
-  h+='<div class="lb">Add a piece<span>snap a photo and it reads the colour for you</span></div>';
-  h+='<div class="frm">';
-
-  /* photo + auto colour */
-  h+='<div class="addphoto">';
-  h+='<div class="addthumb" id="a-thumb" data-a="capshot"><span class="ph">📷</span><div class="addtag">TAP TO SNAP</div></div>';
-  h+='<div style="flex:1;min-width:150px">';
-  h+='<div class="mono" style="font-size:8px;letter-spacing:1.4px;color:var(--dim);text-transform:uppercase;margin-bottom:6px">Detected colour</div>';
-  h+='<div id="a-detect" class="detbox"><span style="color:var(--dim2)">no photo yet — or pick below</span></div>';
-  h+='</div></div>';
-
-  h+='<div class="fr" style="margin-top:12px"><input id="a-name" placeholder="What is it? (e.g. ribbed henley)"></div>';
-  h+='<div class="fr"><select id="a-slot">';
-  Object.keys(SLOT).forEach(s=>{h+='<option value="'+s+'">'+SLOT[s]+'</option>';});
-  h+='</select>';
-  h+='<select id="a-fit"><option value="slim">Slim fit</option><option value="reg">Regular fit</option><option value="wide">Wide / relaxed</option><option value="-">N/A</option></select></div>';
-
-  /* shoe type — only shows when slot=shoe */
-  h+='<div class="fr" id="a-shoerow" style="display:none"><select id="a-stype">';
-  h+='<option value="">— What kind of shoe? —</option>';
-  Object.keys(SHOES).forEach(k=>{h+='<option value="'+k+'">'+SHOES[k].ic+' '+SHOES[k].n+'</option>';});
-  h+='</select></div>';
-  h+='<div id="a-shoehint" class="mono" style="display:none;font-size:9px;color:var(--dim);margin:-2px 0 9px;line-height:1.7"></div>';
-
-  /* bottom kind — only shows when slot=bottom */
-  h+='<div class="fr" id="a-botrow" style="display:none"><select id="a-bk">';
-  h+='<option value="">— What kind of bottom? —</option>';
-  Object.keys(BOTTOMS).forEach(k=>{h+='<option value="'+k+'">'+BOTTOMS[k]+'</option>';});
-  h+='</select></div>';
-
-  h+='<div class="lb" style="margin:14px 0 8px">Colour<span>auto-set from your photo, or tap to override</span></div><div class="sw" id="a-sw">';
-  CK.forEach(c=>{h+='<button class="swb" data-col="'+c+'" style="background:'+CO[c].h+'" title="'+cap(c)+'"></button>';});
-  h+='</div>';
-
-  h+='<div class="fr"><input id="a-price" type="number" placeholder="What did it cost?"></div>';
-  h+='<div class="fr"><button class="btn go" data-a="add" data-dest="closet" style="flex:2">＋ ADD TO CLOSET</button>';
-  h+='<button class="btn" data-a="add" data-dest="wish" style="flex:1">＋ WISHLIST</button></div>';
-
-  /* quick pick from the 10 — sub-option */
-  h+='<div class="lb" style="margin:16px 0 8px">Or quick-add a basic<span>fills the form above in one tap</span></div>';
-  h+='<div class="quick">';
-  BASICS.forEach(b=>{h+='<button class="qk" data-a="quick" data-id="'+b.id+'">'+b.n+'</button>';});
-  h+='</div>';
-  h+='</div>';
-
-  /* SEASON */
-  h+='<div class="lb">Your closet<span>San Antonio runs hot. Filter to what you would actually wear this week.</span></div>';
-  h+='<div class="fr" style="margin-bottom:12px">';
-  [['all','Everything'],['hot','Hot — no layers'],['cool','Cool — layers on']].forEach(s=>{
-    h+='<button class="btn'+(W.season===s[0]?' go':'')+'" data-a="season" data-v="'+s[0]+'" style="flex:1">'+s[1]+'</button>';});
-  h+='</div>';
-
-  /* SHOE TYPE FILTER — only when you own shoes with types */
-  const myShoeTypes=[...new Set(W.closet.filter(p=>p.slot==='shoe'&&p.stype).map(p=>p.stype))];
-  if(myShoeTypes.length>1){
-    h+='<div class="lb">Filter shoes<span>'+W.closet.filter(p=>p.slot==='shoe').length+' pairs in the closet</span></div>';
-    h+='<div class="quick" style="margin-bottom:12px">';
-    h+='<button class="qk'+(W.shoeFilter==='all'?' on':'')+'" data-a="shoefilter" data-v="all">All shoes</button>';
-    myShoeTypes.forEach(t=>{h+='<button class="qk'+(W.shoeFilter===t?' on':'')+'" data-a="shoefilter" data-v="'+t+'">'+SHOES[t].ic+' '+SHOES[t].n+'</button>';});
-    h+='</div>';
-  }
-
-  if(W.closet.length){
-    h+='<div class="grid">';
-    W.closet.forEach((p,i)=>{
-      /* apply shoe filter: hide shoes not matching, keep non-shoes */
-      if(W.shoeFilter!=='all'&&p.slot==='shoe'&&p.stype!==W.shoeFilter)return;
-      const n=wears(p), d=daysSince(lastWear(p));
-      const stale=d!==null&&d>60;
-      h+='<div class="pc'+(stale?' dead':'')+'">';
-      h+='<div class="pcimg" data-a="photo" data-i="'+i+'">';
-      h+=p.img?'<img src="'+p.img+'">':'<span class="ph">📷</span>';
-      h+='<span class="pcsw" style="background:'+CO[p.c].h+'"></span>';
-      if(p.stype)h+='<span class="pctype">'+SHOES[p.stype].ic+'</span>';
-      h+='</div>';
-      h+='<button class="pcx" data-a="del" data-i="'+i+'">×</button>';
-      h+='<div class="pcb"><div class="pcn">'+p.n+'</div>';
-      const sub=p.stype?SHOES[p.stype].n:(p.bk?BOTTOMS[p.bk]:SLOT[p.slot]);
-      h+='<div class="pcm">'+cap(p.c)+' · '+sub+' · $'+p.price+'</div>';
-      if(n) h+='<div class="pcw'+(stale?' bad':'')+'">'+n+' wear'+(n===1?'':'s')+' · $'+cpw(p).toFixed(2)+'/wear'+(stale?' · '+d+'d ago':'')+'</div>';
-      else h+='<div class="pcw warn">Never worn · $'+p.price+' sitting idle</div>';
-      h+='</div></div>';
-    });
-    h+='</div>';
-  }
-  document.getElementById('closet').innerHTML=h;
-  bindSwatch();
-}
-let selCol='black';
-function pickGuess(col){
-  selCol=col;
-  const sw=document.getElementById('a-sw');
-  if(sw)sw.querySelectorAll('.swb').forEach(x=>x.classList.toggle('on',x.dataset.col===col));
-  document.querySelectorAll('#a-detect .gchip').forEach(x=>x.classList.toggle('on',x.dataset.g===col));
-}
-function setDetected(col,rgb,ranked){
-  selCol=col;
-  const sw=document.getElementById('a-sw');
-  if(sw)sw.querySelectorAll('.swb').forEach(x=>x.classList.toggle('on',x.dataset.col===col));
-  const box=document.getElementById('a-detect');
-  if(!box)return;
-  if(ranked&&ranked.length>1){
-    let h='<div style="width:100%"><div class="detsub" style="margin-bottom:7px">'+
-      (rgb?'From photo · rgb('+rgb.join(',')+') · tap the right one':'best guesses')+'</div><div class="gchips">';
-    ranked.forEach((g,i)=>{
-      h+='<button class="gchip'+(i===0?' on':'')+'" data-g="'+g.c+'"><span style="background:'+CO[g.c].h+'"></span>'+cap(g.c)+(i===0?'':'')+'</button>';
-    });
-    h+='</div></div>';
-    box.innerHTML=h;
-    box.querySelectorAll('.gchip').forEach(b=>b.addEventListener('click',()=>pickGuess(b.dataset.g)));
-  } else {
-    box.innerHTML='<span class="detsw" style="background:'+CO[col].h+'"></span>'+
-      '<div><div class="detname">'+cap(col)+'</div>'+
-      '<div class="detsub">'+(rgb?'from photo · rgb('+rgb.join(',')+')':'matched on the grid')+'</div></div>';
-  }
-}
-function bindSwatch(){
-  const sw=document.getElementById('a-sw');
-  if(!sw)return;
-  sw.querySelectorAll('.swb').forEach(b=>{
-    if(b.dataset.col===selCol)b.classList.add('on');
-    b.addEventListener('click',()=>{
-      selCol=b.dataset.col;
-      sw.querySelectorAll('.swb').forEach(x=>x.classList.remove('on'));
-      b.classList.add('on');
-      const box=document.getElementById('a-detect');
-      if(box)box.innerHTML='<span class="detsw" style="background:'+CO[selCol].h+'"></span><div><div class="detname">'+cap(selCol)+'</div><div class="detsub">set manually</div></div>';
-    });
-  });
-  const slot=document.getElementById('a-slot');
-  const shoerow=document.getElementById('a-shoerow');
-  const botrow=document.getElementById('a-botrow');
-  const stype=document.getElementById('a-stype');
-  const hint=document.getElementById('a-shoehint');
-  function syncSlot(){
-    if(!slot)return;
-    if(shoerow)shoerow.style.display=slot.value==='shoe'?'flex':'none';
-    if(botrow)botrow.style.display=slot.value==='bottom'?'flex':'none';
-  }
-  if(slot)slot.addEventListener('change',syncSlot);
-  if(stype&&hint)stype.addEventListener('change',()=>{
-    const s=SHOES[stype.value];
-    if(s){hint.style.display='block';
-      hint.innerHTML='→ '+FORM[s.form[0]]+(s.form.length>1?'–'+FORM[s.form[s.form.length-1]]:'')+
-        ' · works with '+s.bottoms.map(x=>BOTTOMS[x]).join(', ').toLowerCase()+'<br>e.g. '+s.ex;}
-    else hint.style.display='none';
-  });
-  syncSlot();
-}
-
-/* ── OUTFITS ── */
-function rOutfits(){
-  let all=gen(W.closet);
-  if(W.season==='hot')all=all.filter(o=>!o.layer||o.layer.base==='b13');
-  if(W.season==='cool')all=all.filter(o=>o.layer);
-  const favs=all.filter(o=>W.fav.indexOf(o.key)>-1);
-  const rest=all.filter(o=>W.fav.indexOf(o.key)<0);
-  let h='';
-  if(!all.length){
-    h+='<div class="emp"><b>No outfits yet.</b><br><br>You need at least a top, a bottom, and a pair of shoes whose colours work together on the grid.<br><br>Add pieces on the Closet tab and this fills itself in.</div>';
-    document.getElementById('outfits').innerHTML=h;return;
-  }
-  h+='<div class="note">Every combination below is <b>generated from what you actually own</b> and filtered through the colour grid plus every rule in this guide — belt matches boot, wide trousers need a fitted top, warm tones stay with warm, and the formality of every piece has to overlap. If it is here, it works. Tap <b>WORN</b> to log it and your cost-per-wear updates on every piece in it.</div>';
-  if(favs.length){
-    h+='<div class="lb">Saved<span>your go-to fits</span></div>';
-    favs.forEach(o=>{h+=ofCard(o,1);});
-  }
-  h+='<div class="lb">All '+all.length+' outfits<span>'+(W.season==='all'?'everything':W.season==='hot'?'no heavy layers':'layered')+'</span></div>';
-  rest.forEach(o=>{h+=ofCard(o,0);});
-  document.getElementById('outfits').innerHTML=h;
-}
-function ofCard(o,f){
-  const P=pieces(o);
-  const cost=P.reduce((a,b)=>a+b.price,0);
-  let h='<div class="of'+(f?' fav':'')+'"><div class="ofh"><div>';
-  h+='<div class="ofn">'+ofName(o)+'</div>';
-  h+='<div class="ofm">'+FORM[o.form]+' · '+P.length+' pieces · $'+cost+'</div></div>';
-  h+='<div class="ofa">';
-  h+='<button class="ofb'+(f?' on':'')+'" data-a="fav" data-k="'+o.key+'">'+(f?'★ SAVED':'☆ SAVE')+'</button>';
-  h+='<button class="ofb wear" data-a="wear" data-k="'+o.key+'">WORN</button>';
-  h+='</div></div><div class="ofp">';
-  ['top','layer','bottom','belt','shoe'].forEach(s=>{
-    const p=o[s]; if(!p)return;
-    const extra=p.stype?' <span style="color:var(--dim2);font-size:10px">('+SHOES[p.stype].n+')</span>':'';
-    h+='<div class="ofr"><span class="ofd" style="background:'+CO[p.c].h+'"></span>';
-    h+='<span class="ofs">'+SLOT[s]+'</span><span>'+p.n+' — '+cap(p.c)+extra+'</span></div>';
-  });
-  h+='</div></div>';
-  return h;
-}
-
-/* ── NEXT BUY ── */
-function rNext(){
-  const cur=gen(W.closet).length;
-  const opts=[];
-  BASICS.forEach(b=>{
-    b.cols.forEach(c=>{
-      if(W.closet.some(p=>p.base===b.id&&p.c===c))return;
-      const test=W.closet.concat([{id:'x',base:b.id,n:b.n,slot:b.slot,c:c,form:b.form,fit:b.fit,price:b.price}]);
-      const n=gen(test).length-cur;
-      opts.push({b:b,c:c,gain:n,val:n/b.price*100});
-    });
-  });
-  opts.sort((a,b)=>b.val-a.val||b.gain-a.gain);
-  const top=opts.filter(o=>o.gain>0).slice(0,10);
-  const zero=opts.filter(o=>o.gain===0);
-
-  let h='';
-  h+='<div class="note gd"><b>This is the whole point of a capsule wardrobe, and it is finally a number instead of a claim.</b><br><br>You own <b>'+W.closet.length+' pieces</b> and can build <b>'+cur+' outfits</b>. Below is every possible next purchase, ranked by <b>outfits unlocked per hundred dollars</b>. Buy the top of this list and your wardrobe multiplies. Buy from the bottom and you have spent money on a piece that combines with nothing.<br><br>Your budget is $100-150 a session. Take the top item, buy it, come back.</div>';
-
-  if(!W.closet.length){
-    h+='<div class="emp">Add a few pieces first and this ranks your next move.</div>';
-    document.getElementById('next').innerHTML=h;return;
-  }
-  if(top.length){
-    h+='<div class="lb">Buy this next<span>ranked by outfits unlocked per $100</span></div>';
-    top.forEach((o,i)=>{
-      h+='<div class="gap"><div class="gaph"><div class="gapn">'+(i===0?'→ ':'')+o.b.n+' in '+cap(o.c)+'</div>';
-      h+='<div class="gapv">+'+o.gain+' outfit'+(o.gain===1?'':'s')+'</div></div>';
-      h+='<div class="gapw">'+o.b.why+'<br><br><b>$'+o.b.price+'</b> → takes you from '+cur+' to <b>'+(cur+o.gain)+' outfits</b>. That is <b>'+o.val.toFixed(1)+' outfits per $100 spent</b>'+(i===0?' — the best return available to you right now.':'.')+'</div>';
-      h+='<div class="gapb">';
-      o.b.buy.forEach(x=>{h+='<a href="'+x[3]+'" target="_blank" class="gapc">'+x[0]+' · '+x[2]+'</a>';});
-      h+='</div></div>';
-    });
-  }
-  if(zero.length){
-    h+='<div class="lb">Would unlock nothing<span>these combine with nothing you own — skip for now</span></div>';
-    h+='<div class="note">';
-    h+=zero.slice(0,8).map(o=>o.b.n+' in '+cap(o.c)).join(' · ');
-    h+='<br><br>Not that they are bad pieces. They just have nothing to pair with yet. Buy from the list above first and some of these will move up.</div>';
-  }
-  document.getElementById('next').innerHTML=h;
-}
-
-/* ── FIT ── */
 const M=[['neck','Neck','Tape around the base of the neck with a finger of ease. This is your collar size.'],
  ['chest','Chest','Fullest part, tape under the arms, arms down. The single most important number.'],
- ['shoulder','Shoulder','Seam to seam across the upper back. Most critical for jackets — it cannot be altered.'],
+ ['shoulder','Shoulder','Seam to seam across the upper back. Most critical for jackets, it cannot be altered.'],
  ['waist','Waist','Natural waist, where you would tie a rope. NOT where you wear jeans.'],
  ['inseam','Inseam','Inner thigh to ankle bone. For jeans and trouser length.'],
  ['sleeve','Sleeve','Back of neck, over the shoulder, to the wrist bone with the arm slightly bent.']];
-function rFit(){
-  const m=W.meas;
-  let h='';
-  h+='<div class="note gd"><b>Get measured at Penner\'s first.</b> 311 W Commerce St, downtown. Seven in-house tailors, free alterations on any purchase, open since 1916. Ask them to write the numbers down and put them in here.<br><br>Once these six numbers are in, every brand card below tells you <b>your size in that specific brand</b> — because Zara runs slim, Ralph Lauren runs generous, and Uniqlo runs true, and buying the same "M" from all three is how you end up with a closet of things that do not fit.</div>';
-  h+='<div class="lb">Your numbers<span>inches</span></div><div class="mg">';
-  M.forEach(x=>{
-    h+='<div class="mi"><div class="l">'+x[1]+'</div>';
-    h+='<input type="number" step="0.5" value="'+(m[x[0]]||'')+'" data-a="meas" data-k="'+x[0]+'" placeholder="—">';
-    h+='<div class="h">'+x[2]+'</div></div>';
-  });
-  h+='</div>';
-
-  if(m.chest){
-    h+='<div class="lb">Your size, brand by brand<span>based on a '+m.chest+'" chest</span></div>';
-    Object.keys(BR).forEach(b=>{
-      const s=sizeFor(b,m.chest);
-      h+='<div class="bs"><div style="flex:1;min-width:180px"><div class="bsn">'+b+'</div>';
-      h+='<div class="bsw">'+BR[b].n+'</div></div>';
-      h+='<div><div class="bsz">'+s+'</div><div class="bsl">'+BR[b].f.toUpperCase()+'</div></div></div>';
-    });
-  } else {
-    h+='<div class="emp">Enter your <b>chest</b> measurement above and this fills in with your exact size in every brand in the guide.</div>';
-  }
-
-  /* FIT CHECK */
-  h+='<div class="lb">Fit check<span>before you buy online</span></div>';
-  h+='<div class="frm"><div class="note" style="margin-bottom:12px;border:none;background:none;padding:0">Pull the garment measurements off the product page and drop them here. It tells you whether it will actually fit before you pay for shipping twice.</div>';
-  h+='<div class="fr"><input id="fc-chest" type="number" step="0.5" placeholder="Garment chest (in)">';
-  h+='<input id="fc-shoulder" type="number" step="0.5" placeholder="Garment shoulder (in)">';
-  h+='<button class="btn go" data-a="fitcheck">CHECK</button></div>';
-  h+='<div id="fc-out"></div></div>';
-  document.getElementById('fit').innerHTML=h;
-}
-function fitCheck(){
-  const m=W.meas;
-  const gc=parseFloat(document.getElementById('fc-chest').value);
-  const gs=parseFloat(document.getElementById('fc-shoulder').value);
-  const out=document.getElementById('fc-out');
-  if(!m.chest){out.innerHTML='<div class="note">Enter your own chest measurement above first.</div>';return;}
-  let h='';
-  if(gc){
-    const ease=gc-m.chest;
-    let v,c;
-    if(ease<1){v='Too tight. It will pull across the chest and the buttons will gape. Size up.';c='var(--red)';}
-    else if(ease<3){v='Very slim. Fitted, but it will work if that is the look you want and you are not layering under it.';c='var(--org)';}
-    else if(ease<6){v='This is the sweet spot. Fitted without pulling, room to layer a tee underneath.';c='var(--grn)';}
-    else if(ease<9){v='Relaxed. Fine for a hoodie or an overshirt, too much for a fitted tee or a slim button-up.';c='var(--org)';}
-    else{v='Too big. It will read as sloppy, not relaxed. Size down.';c='var(--red)';}
-    h+='<div class="cd" style="border-left:3px solid '+c+'"><div class="cdh">CHEST — '+ease.toFixed(1)+'" of ease</div>';
-    h+='<div class="cds">Garment '+gc+'" vs your '+m.chest+'". <b style="color:'+c+'">'+v+'</b></div></div>';
-  }
-  if(gs&&m.shoulder){
-    const d=gs-m.shoulder;
-    let v,c;
-    if(d<-0.5){v='Too narrow. The shoulder seam will sit inside your actual shoulder and restrict every movement. This is the one thing a tailor cannot fix. Do not buy it.';c='var(--red)';}
-    else if(d<=0.75){v='Correct. The seam lands on your shoulder bone, which is the single most important fit rule in outerwear.';c='var(--grn)';}
-    else if(d<=1.5){v='Slightly wide. Acceptable on a relaxed jacket, wrong on a blazer.';c='var(--org)';}
-    else{v='Way too wide. The seam will droop down your arm. Everything else can be tailored — this cannot.';c='var(--red)';}
-    h+='<div class="cd" style="border-left:3px solid '+c+'"><div class="cdh">SHOULDER — '+(d>0?'+':'')+d.toFixed(1)+'"</div>';
-    h+='<div class="cds">Garment '+gs+'" vs your '+m.shoulder+'". <b style="color:'+c+'">'+v+'</b></div></div>';
-  }
-  if(!h)h='<div class="note">Enter at least a garment chest measurement.</div>';
-  out.innerHTML=h;
-}
-
-/* ── BASICS ── */
-function rBasics(){
-  let h='<div class="note gd">The foundation. Own these and the outfit count compounds — the first piece is worth zero outfits, the tenth is worth twelve. <b>Green means you own it.</b> Tap <b>＋ Wishlist</b> on anything you do not have yet — it lands on the Wishlist tab with its shop links attached.</div>';
-  BASICS.forEach(b=>{
-    const owned=W.closet.filter(p=>p.base===b.id);
-    const onwish=W.wish.some(p=>p.base===b.id);
-    const cls=owned.length?'own':b.price>150?'inv':'buy';
-    const lbl=owned.length?'OWNED':b.price>150?'INVEST':'BUY';
-    h+='<div class="cd gl" style="border-left-color:'+(owned.length?'var(--grn)':'var(--gold)')+'">';
-    h+='<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">';
-    h+='<div style="flex:1;min-width:180px"><div class="cdh">'+b.n+'</div>';
-    h+='<div class="cds">'+b.why+'</div></div>';
-    h+='<div style="text-align:right"><span class="pill '+cls+'">'+lbl+'</span>';
-    h+='<div style="font-family:Bebas Neue,sans-serif;font-size:24px;color:var(--gold);margin-top:6px">$'+b.price+'</div></div></div>';
-    if(owned.length){
-      h+='<div class="cdt">You own: '+owned.map(p=>cap(p.c)).join(' · ')+'</div>';
-    } else {
-      h+='<div class="cds" style="margin-top:8px"><b>Colours to buy:</b> '+b.cols.map(c=>cap(c)).join(' · ')+'</div>';
-    }
-    h+='<div class="cds" style="margin-top:8px;color:var(--gold)">→ '+b.tip+'</div>';
-    h+='<div class="gapb" style="margin-top:10px">';
-    b.buy.forEach(x=>{h+='<a href="'+x[3]+'" target="_blank" class="gapc">'+x[0]+' — '+x[1]+' · '+x[2]+'</a>';});
-    h+='</div>';
-    if(!owned.length){
-      h+='<div style="margin-top:11px">';
-      if(onwish){h+='<button class="btn" disabled style="opacity:.55;cursor:default">✓ ON YOUR WISHLIST</button>';}
-      else{h+='<button class="btn go" data-a="wishbasic" data-id="'+b.id+'">＋ ADD TO WISHLIST</button>';}
-      h+='</div>';
-    }
-    h+='</div>';
-  });
-  document.getElementById('basics').innerHTML=h;
-}
-
-/* ── BRANDS ── */
-function rBrands(){
-  const c=W.meas.chest;
-  let h='<div class="note gd">Every brand cuts differently, and that is the entire reason people buy things online that do not fit. '+(c?'These are <b>your</b> sizes, computed from your '+c+'" chest.':'Enter your chest on the <b>Your Fit</b> tab and this fills in with your exact size in each one.')+'</div>';
-  ['slim','true','relaxed','athletic'].forEach(f=>{
-    const bs=Object.keys(BR).filter(b=>BR[b].f===f);
-    if(!bs.length)return;
-    const lbl={slim:'RUNS SLIM — size up if you are between',true:'TRUE TO SIZE — order your measured size',relaxed:'RUNS LARGE — size down',athletic:'ATHLETIC CUT — built for shoulders'}[f];
-    h+='<div class="lb">'+lbl+'</div>';
-    bs.forEach(b=>{
-      h+='<div class="bs"><div style="flex:1;min-width:180px"><div class="bsn">'+b+'</div>';
-      h+='<div class="bsw">'+BR[b].n+'</div></div>';
-      if(c)h+='<div><div class="bsz">'+sizeFor(b,c)+'</div><div class="bsl">YOUR SIZE</div></div>';
-      h+='</div>';
-    });
-  });
-  document.getElementById('brands').innerHTML=h;
-}
-
-/* ── STORES ── */
 const STORES=[
- {g:'TAILORS — GO HERE FIRST',s:[
-  {n:"Penner's",a:'311 W Commerce St, Downtown',h:'Mon–Sat 9:30am–6pm',p:'(210) 226-2487',
+ {g:'TAILORS, GO HERE FIRST',s:[
+  {n:"Penner's",a:'311 W Commerce St, Downtown',h:'Mon to Sat 9:30am to 6pm',p:'(210) 226-2487',
    d:'START HERE. Seven in-house tailors, FREE alterations on any purchase, open since 1916. They will measure you, fit you, and alter for free. The best kept secret in San Antonio.',
    u:'https://www.pennersinc.com/',c:'var(--gold)'},
   {n:'Limatus Bespoke',a:'Pearl District',h:'By appointment',p:'',
@@ -970,26 +489,26 @@ const STORES=[
   {n:'Wah Tee Tailoring',a:'Broadway, Alamo Heights',h:'Call for hours',p:'',
    d:'Thirty years in. Known as one of the best fitters in the city. Great for altering things you already own.',
    u:'https://wahtee.com/',c:'var(--blu)'},
-  {n:'Alamo Heights Tailor Shop',a:'6714 N New Braunfels Ave',h:'Mon 11–6, Tue–Fri 10–6',p:'(210) 826-7278',
+  {n:'Alamo Heights Tailor Shop',a:'6714 N New Braunfels Ave',h:'Mon 11 to 6, Tue to Fri 10 to 6',p:'(210) 826-7278',
    d:'Twenty-five years. Specializes in suits and leather. Solid for getting measured and altered.',
    u:'http://alamoheightstailor.com/',c:'var(--grn)'}]},
- {g:'IN PERSON — SAN ANTONIO',s:[
-  {n:'ZARA — La Cantera',a:'15900 La Cantera Pkwy',h:'Mall hours',p:'',
-   d:'The bigger of the two. More selection than North Star, same prices as online. MANGO is directly next door — do both in one trip.',
+ {g:'IN PERSON, SAN ANTONIO',s:[
+  {n:'ZARA, La Cantera',a:'15900 La Cantera Pkwy',h:'Mall hours',p:'',
+   d:'The bigger of the two. More selection than North Star, same prices as online. MANGO is directly next door, do both in one trip.',
    u:'https://www.zara.com/us/en/stores-locator/zara-san-antonio-tx-sa-u-s.ant-the-shops-at-la-cantera-m-s3951',c:'var(--gold)'},
-  {n:'ZARA — North Star Mall',a:'7400 San Pedro Ave',h:'Mall hours',p:'',
+  {n:'ZARA, North Star Mall',a:'7400 San Pedro Ave',h:'Mall hours',p:'',
    d:'Full mens collection. Trousers, button-ups, tees, denim, accessories.',
    u:'https://www.zara.com/us/en/stores-locator/zara-san-antonio-tx-sa-u-s.-ant-north-star-m-s16087',c:'var(--gold)'},
-  {n:'MANGO — La Cantera',a:'15900 La Cantera Pkwy #8850',h:'Mall hours',p:'',
+  {n:'MANGO, La Cantera',a:'15900 La Cantera Pkwy #8850',h:'Mall hours',p:'',
    d:'Right next to ZARA. Leather jackets, boots, trousers, cardigans. The Nappa leather jacket at $239 is the best value in this whole guide.',
    u:'https://shop.mango.com/us/en/stores',c:'var(--org)'},
-  {n:'Nordstrom Rack — The Rim',a:'5823 Worth Pkwy',h:'Daily 10am–9pm',p:'(210) 587-6644',
-   d:'Where you find Ralph Lauren, Calvin Klein, Tommy, Adidas, and Champion at 30-60% off. Check it weekly — the Sale Watch tab tells you exactly what to look for.',
+  {n:'Nordstrom Rack, The Rim',a:'5823 Worth Pkwy',h:'Daily 10am to 9pm',p:'(210) 587-6644',
+   d:'Where you find Ralph Lauren, Calvin Klein, Tommy, Adidas, and Champion at 30-60% off. Check it weekly, the Sale Watch tab tells you exactly what to look for.',
    u:'https://stores.nordstromrack.com/us/tx/san-antonio/5823-worth-pkwy',c:'var(--blu)'},
-  {n:'Nordstrom Rack — The Quarry',a:'255 E Basse Rd',h:'Mon–Sat 10am–9pm',p:'(210) 202-2400',
+  {n:'Nordstrom Rack, The Quarry',a:'255 E Basse Rd',h:'Mon to Sat 10am to 9pm',p:'(210) 202-2400',
    d:'Second location, same brands, different inventory. Worth checking both.',
    u:'https://stores.nordstromrack.com/us/tx/san-antonio/255-e-basse-rd',c:'var(--blu)'},
-  {n:'H&M — North Star',a:'7400 San Pedro Ave',h:'Mall hours',p:'',
+  {n:'H&M, North Star',a:'7400 San Pedro Ave',h:'Mall hours',p:'',
    d:'Budget basics. The plain black hoodie, basic tees, and linen trousers to test a silhouette before committing.',
    u:'https://www2.hm.com/en_us/store-locator/store/san-antonio-north-star-mall.html',c:'var(--grn)'}]},
  {g:'ONLINE ONLY',s:[
@@ -1003,393 +522,421 @@ const STORES=[
    d:'Quality fitted tees, chinos, basics. Clean design, transparent pricing.',
    u:'https://www.everlane.com/collections/shop-all-mens-clothing',c:'var(--grn)'}]}
 ];
-function rStores(){
-  let h='';
-  STORES.forEach(g=>{
-    h+='<div class="lb">'+g.g+'</div>';
-    g.s.forEach(s=>{
-      h+='<div class="cd gl" style="border-left-color:'+s.c+'">';
-      h+='<div class="cdh">'+s.n+'</div>';
-      h+='<div class="cds" style="color:var(--dim);font-family:DM Mono,monospace;font-size:10px;margin-top:4px">'+s.a+(s.h?' · '+s.h:'')+(s.p?' · '+s.p:'')+'</div>';
-      h+='<div class="cds">'+s.d+'</div>';
-      h+='<div class="gapb"><a href="'+s.u+'" target="_blank" class="gapc">VISIT →</a></div></div>';
-    });
-  });
-  h+='<div class="note gd"><b>THE POWER TRIP.</b><br><br><b>1.</b> Penner\'s first. Get measured, write the numbers down, put them in the Your Fit tab.<br><b>2.</b> La Cantera. ZARA and MANGO are side by side. Try on trousers, boots, and the leather jacket in person.<br><b>3.</b> Nordstrom Rack at The Rim. Ralph Lauren, Calvin Klein, Adidas — 30-60% off.<br><b>4.</b> Order Uniqlo, Buck Mason, and Everlane online using the exact numbers you got at Penner\'s.<br><br>Never the other way around. Measurements first, shopping second.</div>';
-  document.getElementById('stores').innerHTML=h;
-}
-
-/* ── CARE ── */
-function rCare(){
-  let h='<div class="note gd"><b>This is what makes a $190 boot last five years instead of two.</b><br><br>Cost per wear is the only honest way to think about clothing, and care is the lever that moves it. A conditioned boot worn 300 times costs $0.63 a wear. The same boot neglected and cracked at 100 wears costs $1.90. Same boot, three times the price.</div>';
-  const now=new Date();
-  CARE.forEach(c=>{
-    const key=c.c.toLowerCase().replace(/[^a-z]+/g,'_');
-    const last=W.care[key];
-    const d=daysSince(last);
-    let due=null,cls='',msg='';
-    if(c.d>0){
-      if(d===null){msg='Never logged. Do it and start the clock.';cls='var(--org)';}
-      else{
-        due=c.d-d;
-        if(due<0){msg='Overdue by '+Math.abs(due)+' days.';cls='var(--red)';}
-        else if(due<7){msg='Due in '+due+' days.';cls='var(--org)';}
-        else{msg='Next due in '+due+' days.';cls='var(--grn)';}
-      }
-    } else {msg='Every wash, no schedule.';cls='var(--dim)';}
-    h+='<div class="cd gl" style="border-left-color:'+cls+'">';
-    h+='<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">';
-    h+='<div style="flex:1;min-width:180px"><div class="cdh">'+c.c+'</div>';
-    h+='<div class="cds">'+c.w+'</div></div>';
-    if(c.d>0)h+='<button class="btn'+(due!==null&&due<7?' go':'')+'" data-a="care" data-k="'+key+'">DONE TODAY</button>';
-    h+='</div>';
-    h+='<div class="cdt" style="color:'+cls+'">'+msg+(last?' · last done '+last:'')+'</div>';
-    h+='<div class="cds" style="margin-top:8px;font-size:11px;color:var(--dim)">'+c.y+'</div>';
-    h+='</div>';
-  });
-  document.getElementById('care').innerHTML=h;
-}
-
-/* ── SALES ── */
-function rSales(){
-  let h='<div class="note gd"><b>Never pay full price for anything on this list.</b><br><br>These brands run predictable sales. Banana Republic is at 40% off almost continuously. All Saints leather drops from $349 to under $110. Nordstrom Rack at The Rim gets Ralph Lauren at 40-60% off, restocked weekly.<br><br>The only exceptions are Uniqlo and Mango, which are already priced at the floor.</div>';
-  h+='<table><tr><th>Piece</th><th>Brand</th><th>List</th><th>Pay</th><th>Save</th></tr>';
-  SALE.forEach(s=>{
-    const save=s.f-s.t, pct=Math.round(save/s.f*100);
-    h+='<tr><td>'+s.i+'</td><td>'+s.b+'</td>';
-    h+='<td style="text-decoration:line-through;color:var(--dim2)">$'+s.f+'</td>';
-    h+='<td style="color:var(--grn);font-family:Bebas Neue,sans-serif;font-size:18px">$'+s.t+'</td>';
-    h+='<td style="color:var(--gold)">'+pct+'%</td></tr>';
-  });
-  h+='</table>';
-  h+='<div class="lb">Where and when</div>';
-  SALE.forEach(s=>{
-    h+='<div class="cd"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">';
-    h+='<div style="flex:1;min-width:160px"><div class="cdh" style="font-size:16px">'+s.i+' — '+s.b+'</div>';
-    h+='<div class="cds">'+s.n+'</div></div>';
-    h+='<div style="text-align:right"><div style="font-family:Bebas Neue,sans-serif;font-size:26px;color:var(--grn)">$'+s.t+'</div>';
-    h+='<div class="bsl">TARGET</div></div></div>';
-    h+='<div class="cdt">'+s.w+'</div></div>';
-  });
-  document.getElementById('sales').innerHTML=h;
-}
-
-/* ── WISHLIST ── */
-function rWish(){
-  let h='<div class="note gd"><b>Everything you want to buy, in one place.</b><br><br>Add pieces from the Closet tab (hit <b>Wishlist</b> instead of Add to Closet) or straight off the <b>10 Basics</b> tab — those carry their shop links with them. When you buy something, hit <b>I bought it</b> and it moves into your closet and recalculates your outfits.</div>';
-  if(!W.wish.length){
-    h+='<div class="emp"><b>Nothing saved yet.</b><br><br>Go to the <b>10 Basics</b> tab and tap ＋ Add to Wishlist on anything you do not own — it lands here with links to buy it.</div>';
-    document.getElementById('wish').innerHTML=h;return;
-  }
-  const total=W.wish.reduce((a,b)=>a+(b.price||0),0);
-  h+='<div class="hero"><div class="hs big"><div class="l">On the list</div><div class="v">'+W.wish.length+'</div><div class="s">piece'+(W.wish.length===1?'':'s')+' you want</div></div>';
-  h+='<div class="hs"><div class="l">Total if bought</div><div class="v" style="color:var(--txt)">$'+total+'</div><div class="s">across the list</div></div></div>';
-  h+='<div class="lb">Saved to buy</div>';
-  W.wish.forEach((p,i)=>{
-    h+='<div class="wcard">';
-    h+='<div class="wthumb">';
-    h+=p.img?'<img src="'+p.img+'">':'<span class="ph" style="font-size:22px;opacity:.3">🛍️</span>';
-    h+='<span class="pcsw" style="background:'+CO[p.c].h+'"></span></div>';
-    h+='<div class="wbody">';
-    h+='<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">';
-    h+='<div><div class="pcn" style="font-size:14px">'+p.n+'</div>';
-    h+='<div class="pcm">'+cap(p.c)+' · '+SLOT[p.slot]+(p.price?' · ~$'+p.price:'')+'</div></div>';
-    h+='<button class="pcx" style="position:static" data-a="wdel" data-i="'+i+'">×</button></div>';
-    /* links */
-    const links=p.links||(p.url?[{store:p.store||'Open',url:p.url,price:''}]:[]);
-    if(links.length){
-      h+='<div class="gapb" style="margin-top:9px">';
-      links.forEach(l=>{h+='<a href="'+l.url+'" target="_blank" class="gapc">'+l.store+(l.price?' · '+l.price:'')+' ↗</a>';});
-      h+='</div>';
-    }
-    h+='<div style="margin-top:10px"><button class="pcbtn go" style="max-width:160px" data-a="wbuy" data-i="'+i+'">✓ I bought it</button></div>';
-    h+='</div></div>';
-  });
-  document.getElementById('wish').innerHTML=h;
-}
-
-/* ── COLOR GUIDE ── */
 const NEUTRAL=['black','white','grey','navy','charcoal','cream','beige','lightgrey'];
-function rColor(){
-  let h='<div class="note gd"><b>The whole colour system in one place.</b><br><br>Your outfit engine already enforces every one of these rules automatically — nothing broken ever shows up on the Outfits tab. This tab is for when you are standing in a store holding two things and want to know if they go. Tap any colour to see everything it pairs with.</div>';
-
-  /* core rules */
-  h+='<div class="lb">The five rules that cover 90%</div>';
-  const CR=[
-    ['Neutrals go with everything','Black, white, grey, navy, charcoal, cream and beige pair with any colour and with each other. Build the outfit on neutrals, then add at most one colour.'],
-    ['Warm with warm, cool with cool','Camel, tan, cream, cognac, olive and brown live together. Black, grey, navy and white live together. When you mix, it is one warm piece on a cool base, or the reverse — never a free-for-all.'],
-    ['One statement piece max','If the top has colour, texture or pattern, the bottom stays neutral. If the trousers are wide and pleated, that is already the statement — plain top.'],
-    ['Belt matches the shoe','Black shoes, black belt. Brown or cognac shoes, brown belt. Metals match too — silver buckle with a silver watch.'],
-    ['Tone-on-tone always works','Head-to-toe in one colour reads as intentional and expensive, as long as the textures vary. Ribbed knit, leather, pleated trouser — all black.']
-  ];
-  CR.forEach((r,i)=>{
-    h+='<div class="cd gl"><div class="cdh">'+String(i+1).padStart(2,'0')+' · '+r[0]+'</div><div class="cds">'+r[1]+'</div></div>';
-  });
-
-  /* interactive matcher */
-  h+='<div class="lb">Does it match?<span>tap two colours</span></div>';
-  h+='<div class="frm"><div class="mono" style="font-size:9px;color:var(--dim);letter-spacing:1px;margin-bottom:8px">PIECE ONE</div><div class="sw" id="cm-a">';
-  CK.forEach(c=>{h+='<button class="swb" data-cm="a" data-c="'+c+'" style="background:'+CO[c].h+'" title="'+cap(c)+'"></button>';});
-  h+='</div>';
-  h+='<div class="mono" style="font-size:9px;color:var(--dim);letter-spacing:1px;margin:10px 0 8px">PIECE TWO</div><div class="sw" id="cm-b">';
-  CK.forEach(c=>{h+='<button class="swb" data-cm="b" data-c="'+c+'" style="background:'+CO[c].h+'" title="'+cap(c)+'"></button>';});
-  h+='</div>';
-  h+='<div id="cm-out" class="detbox" style="margin-top:12px"><span style="color:var(--dim2)">Pick a colour in each row.</span></div>';
-  h+='</div>';
-
-  /* full pairing grid */
-  h+='<div class="lb">Every colour, what it pairs with</div>';
-  CK.forEach(c=>{
-    const co=CO[c];
-    const partners=[].concat(co.c);
-    h+='<div class="cd"><div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">';
-    h+='<span class="detsw" style="width:26px;height:26px;background:'+co.h+'"></span>';
-    h+='<div class="cdh" style="font-size:18px">'+cap(c)+'</div>';
-    h+='<span class="pill '+(co.w?'buy':'own')+'" style="margin-left:auto">'+(co.w?'WARM':'COOL/NEUTRAL')+'</span></div>';
-    h+='<div style="display:flex;gap:6px;flex-wrap:wrap">';
-    partners.forEach(p=>{if(!CO[p])return;h+='<span class="chip"><span style="background:'+CO[p].h+'"></span>'+cap(p)+'</span>';});
-    h+='</div>';
-    if(co.t&&co.t.length){h+='<div class="cds" style="margin-top:8px;font-size:10px;color:var(--dim)">Tone-on-tone: '+co.t.map(x=>cap(x)).join(' · ')+'</div>';}
-    h+='</div>';
-  });
-  document.getElementById('color').innerHTML=h;
-  bindMatcher();
-}
-let cmA=null,cmB=null;
-function bindMatcher(){
-  document.querySelectorAll('[data-cm]').forEach(b=>{
-    b.addEventListener('click',()=>{
-      const row=b.dataset.cm;
-      document.querySelectorAll('[data-cm="'+row+'"]').forEach(x=>x.classList.remove('on'));
-      b.classList.add('on');
-      if(row==='a')cmA=b.dataset.c;else cmB=b.dataset.c;
-      const out=document.getElementById('cm-out');
-      if(!cmA||!cmB){out.innerHTML='<span style="color:var(--dim2)">Pick a colour in each row.</span>';return;}
-      const ok=cmatch(cmA,cmB);
-      const warm=(CO[cmA].w===CO[cmB].w);
-      let msg;
-      if(cmA===cmB)msg='Same colour — tone-on-tone. Works if the textures differ.';
-      else if(ok)msg=(warm?'Both '+(CO[cmA].w?'warm':'cool')+' — clean pairing.':'One warm, one cool, but they sit on the grid together. Good.');
-      else msg='Not on the grid. Put a neutral between them, or swap one out.';
-      out.innerHTML='<span class="detsw" style="background:'+CO[cmA].h+'"></span><span class="detsw" style="background:'+CO[cmB].h+'"></span>'+
-        '<div style="flex:1"><div class="detname" style="color:'+(ok?'var(--grn)':'var(--red)')+'">'+(ok?'MATCH':'SKIP IT')+'</div>'+
-        '<div class="detsub">'+cap(cmA)+' + '+cap(cmB)+' · '+msg+'</div></div>';
-    });
-  });
-}
-
-/* ── ONLINE SHOPS ── */
 const SHOPS=[
  {g:'YOUR SAVED PIECES',s:[
-  {n:'Josept — Maro',d:'The piece you saved. Add it to your wishlist to track it against your outfit count.',u:'https://josepht.ca/products/maro',c:'var(--gold)'},
-  {n:'Archetype — Slim Crop Henley LS, Black',d:'Cropped slim henley in black. A henley is one of your top-10 basics and black is your most versatile — this pairs with everything you own.',u:'https://archetypeconcept.com/products/the-slim-crop-henley-longsleeve-black',c:'var(--gold)'}]},
+  {n:'Josept, Maro',d:'The piece you saved. Add it to your wishlist to track it against your outfit count.',u:'https://josepht.ca/products/maro',c:'var(--gold)'},
+  {n:'Archetype, Slim Crop Henley LS, Black',d:'Cropped slim henley in black. A henley is one of your top-10 basics and black is your most versatile, this pairs with everything you own.',u:'https://archetypeconcept.com/products/the-slim-crop-henley-longsleeve-black',c:'var(--gold)'}]},
  {g:'YOUR GO-TO STORES',s:[
-  {n:'Zara — Men',d:'Runs slim and short — size up if you are between sizes. Check your Zara basket and the sale section; the outfit engine already knows Zara sizing. Oxford shirts, pleated trousers, slim denim, leather belts.',u:'https://www.zara.com/us/en/man-l720.html',c:'var(--gold)'},
-  {n:'Zara — Sale (Men)',d:'Your saved basket items often drop here. Same slim cut, marked down. Grab pleated trousers and knits on sale.',u:'https://www.zara.com/us/en/man-special-prices-l806.html',c:'var(--org)'},
-  {n:'Pull&Bear — Men',d:'European casual, runs slim and young. Good for tees, henleys, relaxed trousers and cheap trend pieces to test a silhouette before you commit.',u:'https://www.pullandbear.com/us/man-n6417',c:'var(--pur)'},
-  {n:'Pull&Bear — Sale',d:'Deep markdowns on basics. Fine place to buy a plain black tee or hoodie to test the fit.',u:'https://www.pullandbear.com/us/discount-n6453',c:'var(--org)'},
-  {n:'Uniqlo — Men',d:'True to size, the most reliable of the bunch. The Supima tee, merino turtleneck and cardigan are the best quality-to-price in your whole guide. Free shipping over $49.',u:'https://www.uniqlo.com/us/en/men',c:'var(--red)'},
-  {n:'Uniqlo — Sweaters & Knitwear',d:'Merino crew, extra-fine turtleneck, merino cardigan — all around $49.90. These are the picks flagged in your 10 Basics.',u:'https://www.uniqlo.com/us/en/men/tops/sweaters-knitwear',c:'var(--red)'}]},
+  {n:'Zara, Men',d:'Runs slim and short, size up if you are between sizes. Check your Zara basket and the sale section; the outfit engine already knows Zara sizing. Oxford shirts, pleated trousers, slim denim, leather belts.',u:'https://www.zara.com/us/en/man-l720.html',c:'var(--gold)'},
+  {n:'Zara, Sale (Men)',d:'Your saved basket items often drop here. Same slim cut, marked down. Grab pleated trousers and knits on sale.',u:'https://www.zara.com/us/en/man-special-prices-l806.html',c:'var(--org)'},
+  {n:'Pull&Bear, Men',d:'European casual, runs slim and young. Good for tees, henleys, relaxed trousers and cheap trend pieces to test a silhouette before you commit.',u:'https://www.pullandbear.com/us/man-n6417',c:'var(--pur)'},
+  {n:'Pull&Bear, Sale',d:'Deep markdowns on basics. Fine place to buy a plain black tee or hoodie to test the fit.',u:'https://www.pullandbear.com/us/discount-n6453',c:'var(--org)'},
+  {n:'Uniqlo, Men',d:'True to size, the most reliable of the bunch. The Supima tee, merino turtleneck and cardigan are the best quality-to-price in your whole guide. Free shipping over $49.',u:'https://www.uniqlo.com/us/en/men',c:'var(--red)'},
+  {n:'Uniqlo, Sweaters & Knitwear',d:'Merino crew, extra-fine turtleneck, merino cardigan, all around $49.90. These are the picks flagged in your 10 Basics.',u:'https://www.uniqlo.com/us/en/men/tops/sweaters-knitwear',c:'var(--red)'}]},
  {g:'BEST FOR SPECIFIC PIECES',s:[
-  {n:'Buck Mason — Henleys',d:'The best henley fabric on the market, true to size with a curved hem. Worth ordering a couple to dial in the fit.',u:'https://www.buckmason.com/collections/mens-henleys',c:'var(--blu)'},
-  {n:'MANGO — Men',d:'European slim cut. The Nappa leather jacket at ~$239 is the single best value in your guide. Leather boots, trousers, cardigans.',u:'https://shop.mango.com/us/en/c/men',c:'var(--org)'},
-  {n:'Everlane — Men',d:'True to size, boxy through the body. Clean fitted tees, chinos and basics with transparent pricing.',u:'https://www.everlane.com/collections/shop-all-mens-clothing',c:'var(--grn)'},
-  {n:'All Saints — Leather',d:'Very slim, size up on the biker. Drops from ~$349 to under $110 on sale — never pay full.',u:'https://www.allsaints.com/collections/mens-leather-jackets',c:'var(--pur)'}]}
+  {n:'Buck Mason, Henleys',d:'The best henley fabric on the market, true to size with a curved hem. Worth ordering a couple to dial in the fit.',u:'https://www.buckmason.com/collections/mens-henleys',c:'var(--blu)'},
+  {n:'MANGO, Men',d:'European slim cut. The Nappa leather jacket at about $239 is the single best value in your guide. Leather boots, trousers, cardigans.',u:'https://shop.mango.com/us/en/c/men',c:'var(--org)'},
+  {n:'Everlane, Men',d:'True to size, boxy through the body. Clean fitted tees, chinos and basics with transparent pricing.',u:'https://www.everlane.com/collections/shop-all-mens-clothing',c:'var(--grn)'},
+  {n:'All Saints, Leather',d:'Very slim, size up on the biker. Drops from about $349 to under $110 on sale, never pay full.',u:'https://www.allsaints.com/collections/mens-leather-jackets',c:'var(--pur)'}]}
 ];
-function rShop(){
-  let h='<div class="note gd"><b>Everywhere worth ordering from, one tap away.</b><br><br>Your saved pieces are pinned at the top. Every store below is tuned to how it fits you — the sizing notes match what the outfit engine uses. See something you want? Add it to your <b>Wishlist</b> so it counts toward your outfit math before you spend.</div>';
-  SHOPS.forEach(g=>{
-    h+='<div class="lb">'+g.g+'</div>';
-    g.s.forEach(s=>{
-      h+='<div class="cd gl" style="border-left-color:'+s.c+'">';
-      h+='<div class="cdh">'+s.n+'</div>';
-      h+='<div class="cds">'+s.d+'</div>';
-      h+='<div class="gapb"><a href="'+s.u+'" target="_blank" class="gapc">OPEN →</a></div></div>';
-    });
-  });
-  document.getElementById('shop').innerHTML=h;
-}
-
-/* ── RULES ── */
 const RULES=[
- ['NEUTRALS FIRST','Build entirely in black, white, cream, charcoal, navy, grey, and camel before you add any colour. Neutrals mix freely — every piece pairs with every other piece, which is exactly why the outfit count compounds so fast.'],
- ['THE SHOE SETS THE FORMALITY','A dress shoe never goes with shorts. A sandal or clog never goes with trousers. A work boot stays casual to smart. When you tag a shoe by type, the engine locks it to the right bottoms and the right dressiness — so your Aldo pointed-toes only show up with trousers, your Birkenstocks only with shorts and jeans, and your Timberlands never sneak into a dressy fit.'],
- ['BELT MATCHES BOOT','Black boots means a black belt. Brown or cognac boots means a brown belt. This rule does not bend, and the outfit engine enforces it — you will never see a mismatched pair generated.'],
+ ['NEUTRALS FIRST','Build entirely in black, white, cream, charcoal, navy, grey, and camel before you add any colour. Neutrals mix freely, every piece pairs with every other piece, which is exactly why the outfit count compounds so fast.'],
+ ['THE SHOE SETS THE FORMALITY','A dress shoe never goes with shorts. A sandal or clog never goes with trousers. A work boot stays casual to smart. When you tag a shoe by type, the engine locks it to the right bottoms and the right dressiness, so your Aldo pointed-toes only show up with trousers, your Birkenstocks only with shorts and jeans, and your Timberlands never sneak into a dressy fit.'],
+ ['BELT MATCHES BOOT','Black boots means a black belt. Brown or cognac boots means a brown belt. This rule does not bend, and the outfit engine enforces it, you will never see a mismatched pair generated.'],
  ['WIDE BOTTOM, SLIM TOP','Pleated or baggy trousers pair with a fitted tee or a slim henley. Not an oversized shirt. Oversized on oversized reads as shapeless, not relaxed. The engine enforces this too.'],
  ['WARM STAYS WITH WARM','Camel, tan, cream, and cognac live together. Black, grey, navy, and white live together. Mixing means one warm piece against a cool base, or the reverse. Never a free-for-all.'],
- ['ONE STATEMENT MAX','If the shirt is doing something — texture, pattern, colour — the trousers stay neutral. If the trousers are wide and pleated, that is already the statement, so the shirt goes plain.'],
+ ['ONE STATEMENT MAX','If the shirt is doing something, texture, pattern, colour, the trousers stay neutral. If the trousers are wide and pleated, that is already the statement, so the shirt goes plain.'],
  ['TONE ON TONE WORKS','Head-to-toe in one tone reads as intentional and sophisticated, but only if the textures vary. Ribbed henley plus leather jacket plus pleated trousers, all black. That is the formula.'],
- ['THE SHOULDER SEAM IS EVERYTHING','A jacket that sits on your shoulder bone — not falling off it, not pinching inside it — is the single most important fit rule in outerwear. Everything else can be tailored. This cannot.'],
+ ['THE SHOULDER SEAM IS EVERYTHING','A jacket that sits on your shoulder bone, not falling off it, not pinching inside it, is the single most important fit rule in outerwear. Everything else can be tailored. This cannot.'],
  ['CUFF AT THE WRIST BONE','A long sleeve should end at the wrist bone. Too long? One roll looks intentional. Two rolls means it does not fit and needs a tailor.'],
- ['TROUSER BREAK','A slight break — one small fold at the shoe — or no break at all. Never pooling on the ground. That is a fifteen dollar hem at Penner\'s and it changes the whole silhouette.'],
+ ['TROUSER BREAK','A slight break, one small fold at the shoe, or no break at all. Never pooling on the ground. That is a fifteen dollar hem at Penner\'s and it changes the whole silhouette.'],
  ['MATCH YOUR METALS','Belt buckle matches your watch. Silver with silver, gold with gold. Nobody consciously notices when it is right, and everybody notices when it is wrong.'],
- ['FIT OVER BRAND, ALWAYS','A $40 shirt that fits perfectly beats a $400 shirt that does not. This is not a consolation — it is the actual hierarchy. Get measured first. Shop second. Never the other way around.']
+ ['FIT OVER BRAND, ALWAYS','A $40 shirt that fits perfectly beats a $400 shirt that does not. This is not a consolation, it is the actual hierarchy. Get measured first. Shop second. Never the other way around.']
 ];
-function rRules(){
-  let h='<div class="note gd">Every rule below is <b>enforced by the outfit engine</b>, not just described. If a combination appears on the Outfits tab, it has already passed all of them.</div>';
-  RULES.forEach((r,i)=>{
-    h+='<div class="cd gl"><div class="cdh">'+String(i+1).padStart(2,'0')+' · '+r[0]+'</div>';
-    h+='<div class="cds">'+r[1]+'</div></div>';
-  });
-  document.getElementById('rules').innerHTML=h;
+
+/* ── helpers ── */
+const $=id=>document.getElementById(id);
+const sent=s=>{s=s.toLowerCase();return s.charAt(0).toUpperCase()+s.slice(1);};
+const hexOf=p=>p.hex||CO[p.c].h;
+const rgb2hex=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+const lum=h=>{const c=hex2rgb(h);return .299*c[0]+.587*c[1]+.114*c[2];};
+const kindOf=p=>p.stype?SHOES[p.stype].n:(p.slot==='bottom'?BOTTOMS[bottomKind(p)]:SLOT[p.slot]);
+const fmtD=d=>{const x=new Date(d+'T00:00:00');return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][x.getMonth()]+' '+x.getDate();};
+function toast(m,bad,undo){const t=$('toast');t.innerHTML='<span></span>';t.firstChild.textContent=m;if(undo){const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>{undo();t.className='toast';};t.appendChild(b);}
+  t.className='toast show'+(bad?' bad':'');clearTimeout(toast.t);toast.t=setTimeout(()=>t.className='toast',undo?5000:bad?3600:1800);}
+function SVA(){const ok=S('closet',W.closet)&S('wish',W.wish)&S('fav',W.fav)&S('meas',W.meas)&S('care',W.care)&S('sess',W.sess)&S('season',W.season);
+  if(!ok)toast('Not saved. Storage is full. Back up, then remove some photos.',1);return ok;}
+function seasonF(all){return W.season==='hot'?all.filter(o=>!o.layer||o.layer.base==='b13'):W.season==='cool'?all.filter(o=>o.layer):all;}
+let GEN=null;const outfits=()=>GEN||(GEN=gen(W.closet));
+function changed(){GEN=null;SVA();RA();}
+
+/* ── smarter colour reading: white balance, then the dominant colour, not the average ── */
+function readColor(d,S_,x0,y0,x1,y1){
+  let wr=0,wg=0,wb=0,wn=0,best=0;
+  for(let i=0;i<d.length;i+=16){const R=d[i],G=d[i+1],B=d[i+2],mx=Math.max(R,G,B),mn=Math.min(R,G,B);
+    if(mx<170||mx-mn>40)continue;const l=R+G+B;if(l>best-90){wr+=R;wg+=G;wb+=B;wn++;if(l>best)best=l;}}
+  let gr=1,gg=1,gb=1;
+  if(wn>4){const ar=wr/wn,ag=wg/wn,ab=wb/wn,av=(ar+ag+ab)/3,cl=v=>Math.min(1.35,Math.max(0.75,v));gr=cl(av/ar);gg=cl(av/ag);gb=cl(av/ab);}
+  const bk={};let n=0;
+  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const i=(y*S_+x)*4;
+    const R=Math.min(255,d[i]*gr),G=Math.min(255,d[i+1]*gg),B=Math.min(255,d[i+2]*gb);
+    const c=nearestColor(R,G,B),b=bk[c]||(bk[c]=[0,0,0,0]);b[0]+=R;b[1]+=G;b[2]+=B;b[3]++;n++;}
+  const ks=Object.keys(bk).sort((a,b)=>bk[b][3]-bk[a][3]);
+  if(!ks.length)return null;
+  const w=bk[ks[0]],rgb=[w[0]/w[3],w[1]/w[3],w[2]/w[3]].map(Math.round);
+  const r=topColors(rgb[0],rgb[1],rgb[2],3),inv=r.map(x=>1/(x.d+2)),tot=inv.reduce((a,b)=>a+b,0);
+  return {rgb:rgb,hex:rgb2hex(rgb),color:r[0].c,ranked:r.map((x,i)=>({c:x.c,pct:Math.round(inv[i]/tot*100)})),share:Math.round(w[3]/n*100),balanced:wn>4};
+}
+function detectFromImage(im,fx,fy){
+  const c=document.createElement('canvas'),Z=140;c.width=Z;c.height=Z;const ctx=c.getContext('2d');
+  const iw=im.videoWidth||im.width,ih=im.videoHeight||im.height;
+  ctx.drawImage(im,0,0,iw,ih,0,0,Z,Z);
+  const d=ctx.getImageData(0,0,Z,Z).data;
+  if(fx==null)return readColor(d,Z,Z*0.25|0,Z*0.25|0,Z*0.75|0,Z*0.75|0);
+  const cx=fx*Z|0,cy=fy*Z|0,r=9;
+  return readColor(d,Z,Math.max(0,cx-r),Math.max(0,cy-r),Math.min(Z,cx+r),Math.min(Z,cy+r));
+}
+function shrink(im){const MX=600;let w=im.videoWidth||im.width,h=im.videoHeight||im.height;const ow=w,oh=h;
+  if(w>h&&w>MX){h=h*MX/w;w=MX;}else if(h>MX){w=w*MX/h;h=MX;}
+  const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,ow,oh,0,0,w,h);return c.toDataURL('image/jpeg',0.7);}
+
+/* ── UI state ── */
+let tab='closet',sub={shop:'next',fit:'meas',more:'care'},cf='all',of='all',ofPiece=null,shuf=0;
+
+/* ── CLOSET ── */
+function pickOfDay(){
+  const all=seasonF(outfits());if(!all.length)return null;
+  const sc=o=>pieces(o).reduce((a,p)=>{const d=daysSince(lastWear(p));return a+(d===null?90:Math.min(d,90));},0)/pieces(o).length+(o.layer?2:0);
+  const seed=+today().replace(/-/g,'');
+  const r=all.map((o,i)=>({o:o,s:sc(o)+((seed*(i+7))%13)/13})).sort((a,b)=>b.s-a.s);
+  return r[shuf%Math.min(r.length,12)].o;
+}
+function strip(o){let h='<div class="strip">';
+  ['layer','top','bottom','shoe'].forEach(s=>{const p=o[s];if(!p)return;
+    h+='<div class="tile" style="background:'+hexOf(p)+'">'+(p.img?'<img src="'+p.img+'" alt="">':'<span style="color:'+(lum(hexOf(p))>140?'#16130E':'#F4F2EE')+'">'+SLOT[s]+'</span>')+'</div>';});
+  return h+'</div>';}
+function plist(o){let h='<div class="ps">';
+  ['layer','top','bottom','belt','shoe'].forEach(s=>{const p=o[s];if(!p)return;
+    h+='<div class="pl"><i class="sw" style="background:'+hexOf(p)+'"></i><span class="s">'+SLOT[s]+'</span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+p.n+'</span><span class="m">'+cap(p.c)+'</span></div>';});
+  return h+'</div>';}
+function ofCard(o,hero){
+  const P=pieces(o),fav=W.fav.indexOf(o.key)>-1;
+  let h='<div class="cd of">'+(hero?'<div class="k" style="margin-bottom:10px">Today\'s pick, built around what you have worn least</div>':'');
+  h+=strip(o)+'<h2 style="margin-top:14px"><span>'+ofName(o)+'</span><span class="k" style="font-weight:400">'+FORM[o.form]+'</span></h2>'+plist(o);
+  h+='<div class="acts"><button class="btn sm" style="flex:1" data-a="wear" data-k="'+o.key+'">'+ico('check',18,2.4)+'Wore it</button>';
+  if(hero)h+='<button class="rnd" style="width:44px;height:44px;border-radius:22px" data-a="shuf" aria-label="Show another">'+ico('shuffle',18)+'</button>';
+  h+='<button class="rnd'+(fav?' on':'')+'" style="width:44px;height:44px;border-radius:22px" data-a="fav" data-k="'+o.key+'" aria-label="'+(fav?'Remove from saved':'Save outfit')+'" aria-pressed="'+fav+'">'+ico('heart',18)+'</button></div></div>';
+  return h;
+}
+function rCloset(){
+  const all=outfits(),n=W.closet.length,spent=W.closet.reduce((a,b)=>a+(b.price||0),0);
+  const idle=W.closet.filter(p=>{const d=daysSince(lastWear(p));return d!==null&&d>60;}).length;
+  const wearsN=W.closet.reduce((a,b)=>a+wears(b),0);
+  let h='<div class="hd"><div class="dt"><span>Closet</span></div><h1>'+(n?all.length+' outfit'+(all.length===1?'':'s')+'.':'Start your closet.')+'<br><span>'+(n?'From '+n+' piece'+(n===1?'':'s')+' you own.':'Add what you already own.')+'</span></h1></div>';
+  if(!n){
+    h+='<div class="cd note"><h2>How this works</h2><p>Add a top, a bottom and a pair of shoes whose colours agree, and your first outfit appears. Every piece after that multiplies the rest. Point the camera at a piece and it reads the colour for you.</p><button class="btn" style="margin-top:16px" data-a="addopen">'+ico('plus',18,2.4)+'Add your first piece</button></div>';
+    $('closet').innerHTML=h;return;
+  }
+  const pick=pickOfDay();
+  if(pick)h+=ofCard(pick,1);
+  else h+='<div class="cd note"><h2>No outfits yet</h2><p>You need a top, a bottom and shoes whose colours work together. <b>Shop</b> shows which single piece unlocks the most.</p></div>';
+  h+='<div class="cd"><div class="four"><div><div class="k">Outfits</div><div class="big">'+all.length+'</div></div><div><div class="k">Invested</div><div class="big">$'+spent+'</div></div><div><div class="k">Wears</div><div class="big">'+wearsN+'</div></div><div><div class="k">Idle 60d</div><div class="big"'+(idle?' style="color:var(--warn)"':'')+'>'+idle+'</div></div></div></div>';
+  const cnt=s=>W.closet.filter(p=>p.slot===s).length;
+  h+='<div class="filt" style="padding-top:8px">'+[['all','All '+n],['top','Tops '+cnt('top')],['bottom','Bottoms '+cnt('bottom')],['shoe','Shoes '+cnt('shoe')],['layer','Layers '+cnt('layer')],['belt','Belts '+cnt('belt')]].map(f=>'<button class="'+(cf===f[0]?'on':'')+'" data-a="cf" data-v="'+f[0]+'">'+f[1]+'</button>').join('')+'</div>';
+  const list=W.closet.filter(p=>cf==='all'||p.slot===cf);
+  if(!list.length)h+='<div class="cd"><div class="empty" style="padding:6px">Nothing in this group yet.</div></div>';
+  else{h+='<div class="pgrid">';list.forEach(p=>{
+    const w=wears(p),d=daysSince(lastWear(p)),stale=d!==null&&d>60;
+    h+='<button class="pc" data-a="piece" data-id="'+p.id+'"><div class="im" style="background:'+hexOf(p)+'">'+(p.img?'<img src="'+p.img+'" alt=""><i class="sw" style="background:'+hexOf(p)+'"></i>':'')+'</div><div class="bd"><div class="nm">'+p.n+'</div><div class="mt">'+cap(p.c)+', '+kindOf(p)+'</div>';
+    h+='<div class="wr'+(stale?' idle':w?'':' new')+'">'+(w?(stale?'Idle '+d+' days':w+' wear'+(w===1?'':'s')+(p.price?', $'+cpw(p).toFixed(2)+' each':'')):'Not worn yet')+'</div></div></button>';});h+='</div>';}
+  $('closet').innerHTML=h;
 }
 
-/* ── ACTIONS ── */
-function SVA(){S('closet',W.closet);S('wish',W.wish);S('fav',W.fav);S('meas',W.meas);S('care',W.care);S('season',W.season);S('shoeFilter',W.shoeFilter);}
-function RA(){rCloset();rOutfits();rWish();rNext();rFit();rColor();rBasics();rShop();rBrands();rStores();rCare();rSales();rRules();}
-function toast(m){const t=document.getElementById('tst');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1700);}
+/* ── OUTFITS ── */
+function rOutfits(){
+  let all=seasonF(outfits());const total=all.length;
+  let h='<div class="hd"><div class="dt"><span>Outfits</span></div><h1>'+total+' that work.<br><span>Every one passes the colour and fit rules.</span></h1></div>';
+  if(!outfits().length){h+='<div class="cd note"><h2>Nothing to show yet</h2><p>Add a top, a bottom and shoes whose colours agree. This page builds itself from your closet.</p></div>';$('outfits').innerHTML=h;return;}
+  h+='<div class="filt">'+[['all','All'],['fav','Saved'],['1','Casual'],['2','Smart casual'],['3','Dressy']].map(f=>'<button class="'+(of===f[0]?'on':'')+'" data-a="of" data-v="'+f[0]+'">'+f[1]+'</button>').join('')+'</div>';
+  h+='<div class="filt" style="padding-top:0">'+[['all','Any weather'],['hot','Hot, no layers'],['cool','Cool, layered']].map(f=>'<button class="'+(W.season===f[0]?'on':'')+'" data-a="season" data-v="'+f[0]+'">'+f[1]+'</button>').join('')+'</div>';
+  if(of==='fav')all=all.filter(o=>W.fav.indexOf(o.key)>-1);else if(of!=='all')all=all.filter(o=>o.form===+of);
+  if(ofPiece){const p=W.closet.find(x=>x.id===ofPiece);if(p){all=all.filter(o=>pieces(o).some(x=>x.id===ofPiece));
+    h+='<div class="sec" style="padding-top:0"><span>'+all.length+' with '+p.n+'</span><button class="link" data-a="ofclear">Show all</button></div>';}else ofPiece=null;}
+  if(!all.length)h+='<div class="cd"><div class="empty" style="padding:6px">'+(of==='fav'?'Nothing saved yet. Tap the heart on an outfit you like.':'No outfits match these filters.')+'</div></div>';
+  all.slice(0,40).forEach(o=>h+=ofCard(o));
+  if(all.length>40)h+='<div class="sec"><span>Showing 40 of '+all.length+'. Narrow it with the filters.</span></div>';
+  $('outfits').innerHTML=h;
+}
 
-let photoIdx=null, capImg=null, quickBase=null;
-document.addEventListener('click',function(e){
-  const b=e.target.closest('[data-a]');if(!b)return;
-  const a=b.dataset.a;
-  if(a==='add'){
-    const dest=b.dataset.dest||'closet';
-    const n=document.getElementById('a-name').value.trim();
-    if(!n){toast('Give it a name');return;}
-    const pr=parseFloat(document.getElementById('a-price').value)||0;
-    const base=quickBase||'custom';
-    const bd=quickBase?B_(quickBase):null;
-    const slot=document.getElementById('a-slot').value;
-    const p={id:'p'+Date.now(),base:base,n:n,slot:slot,
-      c:selCol,form:bd?bd.form:[1,2],fit:document.getElementById('a-fit').value,
-      price:pr||(bd?bd.price:0),wears:[],added:today()};
-    if(slot==='shoe'){const st=document.getElementById('a-stype').value;
-      if(st){p.stype=st;p.form=SHOES[st].form.slice();}}
-    if(slot==='bottom'){const bk=document.getElementById('a-bk').value;if(bk)p.bk=bk;}
-    if(capImg)p.img=capImg;
-    if(dest==='wish'){
-      W.wish.push(p);SVA();RA();toast('Added to wishlist');
-    } else {
-      const before=gen(W.closet).length;
-      W.closet.push(p);SVA();RA();
-      const after=gen(W.closet).length;
-      toast(after>before?'+'+(after-before)+' new outfits':'Added to closet');
-    }
-    capImg=null;quickBase=null;
+/* ── SHOP ── */
+function hypo(x){return {id:'x',base:x.base||'custom',n:x.n||'',slot:x.slot,c:x.c,form:x.stype&&SHOES[x.stype]?SHOES[x.stype].form.slice():(x.form||[1,2]),fit:x.fit||'reg',price:x.price||0,stype:x.stype||undefined,bk:x.bk||undefined};}
+function gainOf(x,skipId){const base=skipId?W.closet.filter(p=>p.id!==skipId):W.closet;const cur=skipId?gen(base).length:outfits().length;return gen(base.concat([hypo(x)])).length-cur;}
+function rShop(){
+  const s=sub.shop,cur=outfits().length;
+  const T={next:['Next buy','Ranked by outfits unlocked per $100.'],wish:['Wishlist',W.wish.length+' saved, $'+W.wish.reduce((a,b)=>a+(b.price||0),0)+' if you bought it all.'],basics:['The basics','Thirteen pieces that carry a whole wardrobe.'],sales:['Sale watch','What to pay, and where it drops.'],stores:['Stores','Online first, then San Antonio in person.']}[s];
+  let h='<div class="hd"><div class="dt"><span>Shop</span></div><h1>'+T[0]+'.<br><span>'+T[1]+'</span></h1></div>';
+  h+='<div class="filt">'+[['next','Next buy'],['wish','Wishlist'+(W.wish.length?' '+W.wish.length:'')],['basics','Basics'],['sales','Sales'],['stores','Stores']].map(f=>'<button class="'+(s===f[0]?'on':'')+'" data-a="sub" data-t="shop" data-v="'+f[0]+'">'+f[1]+'</button>').join('')+'</div>';
+  if(s==='next'){
+    h+='<button class="cd" style="display:flex;align-items:center;gap:14px;width:calc(100% - 28px);text-align:left" data-a="addopen" data-mode="check"><span class="rnd on" style="flex:none">'+ico('scan',20)+'</span><span style="flex:1"><div style="font-weight:600">Should I buy it?</div><div class="k" style="margin-top:2px">In a store? Scan it and see how many outfits it adds.</div></span>'+ico('right',18)+'</button>';
+    const opts=[];BASICS.forEach(b=>b.cols.forEach(c=>{if(W.closet.some(p=>p.base===b.id&&p.c===c))return;const g=gainOf({base:b.id,slot:b.slot,c:c,form:b.form,fit:b.fit,price:b.price});opts.push({b:b,c:c,g:g,v:g/b.price*100});}));
+    opts.sort((a,b)=>b.v-a.v||b.g-a.g);const top=opts.filter(o=>o.g>0).slice(0,10),zero=opts.filter(o=>o.g===0);
+    if(!W.closet.length)h+='<div class="cd"><div class="empty" style="padding:6px">Add a few pieces first and this ranks your next move.</div></div>';
+    top.forEach((o,i)=>{h+='<div class="cd"><div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><div style="display:flex;gap:12px;align-items:center;min-width:0"><i class="sw" style="width:38px;height:38px;border-radius:12px;background:'+CO[o.c].h+'"></i><div style="min-width:0"><h2>'+o.b.n+'</h2><div class="k">'+cap(o.c)+', about $'+o.b.price+'</div></div></div><div style="text-align:right;flex:none"><div class="gain">+'+o.g+'</div><div class="k">outfit'+(o.g===1?'':'s')+'</div></div></div>';
+      h+='<div class="sub" style="margin-top:12px">'+(i===0?'Best return you can buy right now. ':'')+'Takes you from '+cur+' to '+(cur+o.g)+', or '+o.v.toFixed(1)+' outfits per $100.</div>';
+      h+='<div class="links">'+o.b.buy.map(x=>'<a class="lk" href="'+x[3]+'" target="_blank" rel="noopener">'+x[0]+' '+x[2]+ico('out',13)+'</a>').join('')+'</div>';
+      h+='<div class="acts"><button class="btn2 sand" data-a="bought" data-b="'+o.b.id+'" data-c="'+o.c+'">'+ico('check',16,2.4)+'I bought it</button><button class="btn2" data-a="wishbasic" data-id="'+o.b.id+'" data-c="'+o.c+'">Add to wishlist</button></div></div>';});
+    if(zero.length&&W.closet.length)h+='<div class="cd note"><h2>Adds nothing yet</h2><p>'+zero.slice(0,8).map(o=>o.b.n+' in '+o.c).join(', ')+'. Not bad pieces. They have nothing to pair with in your closet yet.</p></div>';
   }
-  else if(a==='quick'){
-    const bd=B_(b.dataset.id);if(!bd)return;
-    quickBase=bd.id;
-    document.getElementById('a-name').value=bd.n;
-    const sl=document.getElementById('a-slot');if(sl)sl.value=bd.slot;
-    const ft=document.getElementById('a-fit');if(ft)ft.value=bd.fit==='-'?'-':bd.fit;
-    const pc=document.getElementById('a-price');if(pc&&!pc.value)pc.value=bd.price;
-    /* default shoe type / bottom kind for the basics */
-    const BASE_STYPE={b2:'boot_dress',b8:'sneaker_retro'};
-    const BASE_BK={b1:'trouser',b10:'jean'};
-    const shoerow=document.getElementById('a-shoerow'),botrow=document.getElementById('a-botrow');
-    const st=document.getElementById('a-stype'),bk=document.getElementById('a-bk');
-    if(shoerow)shoerow.style.display=bd.slot==='shoe'?'flex':'none';
-    if(botrow)botrow.style.display=bd.slot==='bottom'?'flex':'none';
-    if(st&&BASE_STYPE[bd.id]){st.value=BASE_STYPE[bd.id];st.dispatchEvent(new Event('change'));}
-    if(bk&&BASE_BK[bd.id])bk.value=BASE_BK[bd.id];
-    setDetected(bd.cols[0]);
-    document.querySelector('.frm').scrollIntoView({behavior:'smooth',block:'start'});
-    toast('Loaded '+bd.n+' — snap a photo or hit add');
+  else if(s==='wish'){
+    if(!W.wish.length)h+='<div class="cd note"><h2>Nothing saved yet</h2><p>Save anything from <b>Next buy</b> or <b>Basics</b>, or add your own with the plus button and choose Wishlist.</p></div>';
+    W.wish.forEach((p,i)=>{const g=gainOf(p);const links=p.links||(p.url?[{store:p.store||'Open',url:p.url,price:''}]:[]);
+      h+='<div class="cd"><div style="display:flex;gap:14px"><div class="tile" style="flex:none;width:64px;background:'+hexOf(p)+'">'+(p.img?'<img src="'+p.img+'" alt="">':'')+'</div><div style="flex:1;min-width:0"><h2>'+p.n+'</h2><div class="k">'+cap(p.c)+', '+SLOT[p.slot]+(p.price?', about $'+p.price:'')+'</div><div class="k" style="margin-top:6px;color:'+(g>0?'var(--sand)':'var(--mid)')+'">'+(g>0?'Adds '+g+' outfit'+(g===1?'':'s'):'Adds no outfits yet')+'</div></div></div>';
+      if(links.length)h+='<div class="links">'+links.map(l=>'<a class="lk" href="'+l.url+'" target="_blank" rel="noopener">'+l.store+(l.price?' '+l.price:'')+ico('out',13)+'</a>').join('')+'</div>';
+      h+='<div class="acts"><button class="btn2 sand" data-a="wbuy" data-i="'+i+'">'+ico('check',16,2.4)+'I bought it</button><button class="btn2" data-a="wdel" data-i="'+i+'">Remove</button></div></div>';});
   }
-  else if(a==='capshot'){document.getElementById('cf').click();}
-  else if(a==='del'){W.closet.splice(+b.dataset.i,1);SVA();RA();}
-  else if(a==='photo'){photoIdx=+b.dataset.i;document.getElementById('pf').click();}
-  else if(a==='wdel'){W.wish.splice(+b.dataset.i,1);SVA();rWish();toast('Removed');}
-  else if(a==='wbuy'){
-    const it=W.wish.splice(+b.dataset.i,1)[0];
-    if(it){delete it.url;delete it.store;delete it.links;it.wears=[];it.added=today();
-      const before=gen(W.closet).length;W.closet.push(it);SVA();RA();
-      const after=gen(W.closet).length;
-      toast(after>before?'Owned! +'+(after-before)+' outfits':'Moved to closet');}
+  else if(s==='basics'){
+    BASICS.forEach(b=>{const own=W.closet.filter(p=>p.base===b.id),onw=W.wish.some(p=>p.base===b.id);
+      h+='<div class="cd"><div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><div><h2>'+b.n+'</h2><div class="k">About $'+b.price+'</div></div><span class="pill'+(own.length?' sand':'')+'">'+(own.length?'Owned in '+own.map(p=>p.c).join(', '):b.price>150?'Invest':'To buy')+'</span></div>';
+      h+='<div class="sub" style="margin-top:10px">'+b.why+'</div><div class="sub" style="color:var(--txt);margin-top:8px">'+b.tip+'</div>';
+      h+='<div style="display:flex;gap:6px;margin-top:12px;align-items:center">'+b.cols.map(c=>'<i class="sw" style="width:20px;height:20px;background:'+CO[c].h+'" title="'+cap(c)+'"></i>').join('')+'<span class="k" style="margin-left:4px">'+b.cols.map(cap).join(', ')+'</span></div>';
+      h+='<div class="links">'+b.buy.map(x=>'<a class="lk" href="'+x[3]+'" target="_blank" rel="noopener">'+x[0]+' '+x[2]+ico('out',13)+'</a>').join('')+'</div>';
+      h+='<div class="acts"><button class="btn2 sand" data-a="bought" data-b="'+b.id+'" data-c="'+b.cols.find(c=>!own.some(p=>p.c===c))+'"'+(b.cols.every(c=>own.some(p=>p.c===c))?' style="display:none"':'')+'>'+ico('check',16,2.4)+'I bought it</button>'+(own.length?'':(onw?'<span class="k">On your wishlist</span>':'<button class="btn2" data-a="wishbasic" data-id="'+b.id+'">Add to wishlist</button>'))+'</div></div>';});
   }
-  else if(a==='wishbasic'){
-    const bd=B_(b.dataset.id);if(!bd)return;
-    if(W.wish.some(p=>p.base===bd.id)){toast('Already on your wishlist');return;}
-    W.wish.push({id:'p'+Date.now(),base:bd.id,n:bd.n,slot:bd.slot,c:bd.cols[0],
-      form:bd.form,fit:bd.fit,price:bd.price,
-      links:bd.buy.map(x=>({store:x[0],label:x[1],price:x[2],url:x[3]})),added:today()});
-    SVA();RA();toast(bd.n+' added to wishlist');
+  else if(s==='sales'){
+    h+='<div class="cd note"><h2>Never pay full price here</h2><p>These brands run predictable sales. Only Uniqlo and Mango are already at the floor.</p></div><div class="cd" style="padding-top:8px;padding-bottom:8px">';
+    SALE.forEach(x=>{h+='<div class="li"><div class="b"><div class="t">'+x.i+', '+x.b+'</div><div class="x">'+x.n+'</div><div class="x" style="color:var(--txt)">'+x.w+'</div></div><div class="r"><div class="gain num">$'+x.t+'</div><div class="k num" style="text-decoration:line-through">$'+x.f+'</div></div></div>';});
+    h+='</div>';
   }
-  else if(a==='season'){W.season=b.dataset.v;SVA();RA();}
-  else if(a==='shoefilter'){W.shoeFilter=b.dataset.v;S('shoeFilter',W.shoeFilter);rCloset();}
-  else if(a==='fav'){
-    const k=b.dataset.k,i=W.fav.indexOf(k);
-    if(i>-1)W.fav.splice(i,1);else W.fav.push(k);
-    SVA();rOutfits();}
-  else if(a==='wear'){
-    const k=b.dataset.k;
-    const o=gen(W.closet).filter(x=>x.key===k)[0];
-    if(!o)return;
-    pieces(o).forEach(p=>{
-      const real=W.closet.filter(x=>x.id===p.id)[0];
-      if(real){if(!real.wears)real.wears=[];real.wears.push(today());}
-    });
-    SVA();RA();toast('Logged. Cost per wear updated.');}
-  else if(a==='care'){W.care[b.dataset.k]=today();SVA();rCare();toast('Logged');}
-  else if(a==='fitcheck'){fitCheck();}
-},false);
+  else{
+    const grp=(ttl,arr)=>{h+='<div class="sec"><span>'+ttl+'</span></div><div class="cd" style="padding-top:8px;padding-bottom:8px">';
+      arr.forEach(x=>{h+='<a class="li" href="'+x.u+'" target="_blank" rel="noopener"><div class="b"><div class="t">'+x.n+'</div>'+(x.a?'<div class="x" style="color:var(--txt)">'+x.a+(x.h?', '+x.h:'')+(x.p?', '+x.p:'')+'</div>':'')+'<div class="x">'+x.d+'</div></div><span class="m" style="padding-top:2px">'+ico('out',16)+'</span></a>';});h+='</div>';};
+    SHOPS.forEach(g=>grp(sent(g.g),g.s));
+    STORES.forEach(g=>grp(sent(g.g),g.s));
+    h+='<div class="cd note"><h2>The order to do it in</h2><p><b>1.</b> Penner\'s first. Get measured and put the numbers in Fit.<br><b>2.</b> La Cantera. Zara and Mango are side by side.<br><b>3.</b> Nordstrom Rack at The Rim for Ralph Lauren and Adidas at 30 to 60% off.<br><b>4.</b> Order Uniqlo, Buck Mason and Everlane online with your numbers.</p></div>';
+  }
+  $('shop').innerHTML=h;
+}
 
-document.addEventListener('change',function(e){
-  const i=e.target.closest('[data-a="meas"]');if(!i)return;
-  const v=parseFloat(i.value);
-  if(isNaN(v))delete W.meas[i.dataset.k];else W.meas[i.dataset.k]=v;
-  SVA();rFit();rBrands();
-},false);
+/* ── FIT ── */
+let cmA=null,cmB=null;
+function rFit(){
+  const s=sub.fit,m=W.meas;
+  const T={meas:[m.chest?'Chest '+m.chest+'".':'Your numbers.','Six measurements, entered once.'],brands:['Your size by brand',m.chest?'Worked out from a '+m.chest+'" chest.':'Add your chest in Measure to fill this in.'],colors:['Colour guide','Standing in a store with two things? Check them here.']}[s];
+  let h='<div class="hd"><div class="dt"><span>Fit</span></div><h1>'+T[0]+(/\.$/.test(T[0])?'':'.')+'<br><span>'+T[1]+'</span></h1></div>';
+  h+='<div class="filt">'+[['meas','Measure'],['brands','Brands'],['colors','Colours']].map(f=>'<button class="'+(s===f[0]?'on':'')+'" data-a="sub" data-t="fit" data-v="'+f[0]+'">'+f[1]+'</button>').join('')+'</div>';
+  if(s==='meas'){
+    h+='<div class="mg">'+M.map(x=>'<label class="cd"><div class="k">'+x[1]+', inches</div><input type="number" inputmode="decimal" step="0.5" value="'+(m[x[0]]||'')+'" data-meas="'+x[0]+'" placeholder="0"><div class="k" style="margin-top:6px;line-height:1.45">'+x[2]+'</div></label>').join('')+'</div>';
+    h+='<div class="cd"><h2>Fit check</h2><div class="sub">Copy the garment measurements off the product page before you order.</div><div class="row2" style="margin-top:14px"><input class="inp" id="fc-chest" type="number" inputmode="decimal" step="0.5" placeholder="Garment chest"><input class="inp" id="fc-shoulder" type="number" inputmode="decimal" step="0.5" placeholder="Garment shoulder"></div><button class="btn alt sm" style="margin-top:10px" data-a="fitcheck">Check the fit</button><div id="fc-out"></div></div>';
+    h+='<div class="cd note"><h2>Get measured at Penner\'s first</h2><p>311 W Commerce St, downtown. Seven in-house tailors and free alterations on anything you buy there. Have them write the numbers down, then enter them here.</p></div>';
+  }
+  else if(s==='brands'){
+    [['slim','Runs slim. Size up if you are between.'],['true','True to size. Order what you measure.'],['relaxed','Runs large. Size down.'],['athletic','Athletic cut. Built for shoulders.']].forEach(f=>{
+      const bs=Object.keys(BR).filter(b=>BR[b].f===f[0]);if(!bs.length)return;
+      h+='<div class="sec"><span>'+f[1]+'</span></div><div class="cd" style="padding-top:8px;padding-bottom:8px">';
+      bs.forEach(b=>h+='<div class="li"><div class="b"><div class="t">'+b+'</div><div class="x">'+BR[b].n+'</div></div>'+(m.chest?'<div class="r size">'+sizeFor(b,m.chest)+'</div>':'')+'</div>');h+='</div>';});
+  }
+  else{
+    const row=(w,sel)=>'<div class="sws">'+CK.map(c=>'<button class="'+(sel===c?'on':'')+'" style="background:'+CO[c].h+'" data-a="cm" data-w="'+w+'" data-c="'+c+'" aria-label="'+cap(c)+'"></button>').join('')+'</div>';
+    h+='<div class="cd"><h2>Does it match?</h2><div class="fld"><span class="lab">First piece'+(cmA?', '+cmA:'')+'</span>'+row('a',cmA)+'</div><div class="fld"><span class="lab">Second piece'+(cmB?', '+cmB:'')+'</span>'+row('b',cmB)+'</div>';
+    if(cmA&&cmB){const ok=cmatch(cmA,cmB),same=CO[cmA].w===CO[cmB].w;
+      h+='<div class="verdict"><i class="sw" style="width:30px;height:30px;background:'+CO[cmA].h+'"></i><i class="sw" style="width:30px;height:30px;margin-left:-18px;background:'+CO[cmB].h+'"></i><div><div style="font-weight:600;color:'+(ok?'var(--sand)':'var(--bad)')+'">'+(ok?'They match':'Skip it')+'</div><div class="k" style="margin-top:2px;line-height:1.45">'+(cmA===cmB?'Same colour. Works when the textures differ.':ok?(same?'Both '+(CO[cmA].w?'warm':'cool')+'. A clean pairing.':'One warm, one cool, and they still sit together.'):'Not a pairing. Put a neutral between them or swap one.')+'</div></div></div>';}
+    else h+='<div class="sub" style="margin-top:14px">Pick a colour in each row.</div>';
+    h+='</div>';
+    if(cmA){const own=W.closet.filter(p=>cmatch(p.c,cmA));h+='<div class="cd"><h2>'+cap(cmA)+' with your closet</h2><div class="sub">'+(own.length?'Goes with '+own.length+' of your '+W.closet.length+' pieces.':'Matches nothing you own yet.')+'</div>'+(own.length?'<div class="wrapc" style="margin-top:12px">'+own.slice(0,12).map(p=>'<span class="chipb" style="height:34px;padding:0 12px"><i class="sw" style="background:'+hexOf(p)+'"></i>'+p.n+'</span>').join('')+'</div>':'')+'</div>';}
+    [['Neutrals go with everything','Black, white, grey, navy, charcoal, cream and beige pair with any colour and with each other. Build on neutrals, then add at most one colour.'],['Warm with warm, cool with cool','Camel, tan, cream, cognac, olive and brown live together. Black, grey, navy and white live together. When you mix, use one warm piece on a cool base, or the reverse.'],['One statement piece','If the top has colour, texture or pattern, the bottom stays neutral.'],['Belt matches the shoe','Black shoes, black belt. Brown or cognac shoes, brown belt.'],['Tone on tone works','One colour head to toe looks intentional when the textures vary.']]
+      .forEach(r=>h+='<div class="cd note"><h2>'+r[0]+'</h2><p>'+r[1]+'</p></div>');
+    h+='<div class="sec"><span>Every colour and what it pairs with</span></div><div class="cd" style="padding-top:8px;padding-bottom:8px">';
+    CK.forEach(c=>h+='<div class="li" style="align-items:center"><i class="sw" style="width:28px;height:28px;border-radius:10px;background:'+CO[c].h+'"></i><div class="b"><div class="t">'+cap(c)+' <span class="k" style="font-weight:400">'+(CO[c].w?'warm':'cool')+'</span></div><div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap">'+CO[c].c.concat(CO[c].t).filter((x,i,a)=>CO[x]&&a.indexOf(x)===i).map(x=>'<i class="sw" style="width:16px;height:16px;background:'+CO[x].h+'" title="'+cap(x)+'"></i>').join('')+'</div></div></div>');
+    h+='</div>';
+  }
+  $('fit').innerHTML=h;
+}
+function fitCheck(){
+  const m=W.meas,gc=parseFloat($('fc-chest').value),gs=parseFloat($('fc-shoulder').value),out=$('fc-out');
+  if(!m.chest){out.innerHTML='<div class="sub" style="margin-top:12px;color:var(--warn)">Enter your own chest measurement first.</div>';return;}
+  let h='';const v=(t,d,c)=>'<div class="verdict"><div><div style="font-weight:600;color:'+c+'">'+t+'</div><div class="k" style="margin-top:3px;line-height:1.45">'+d+'</div></div></div>';
+  if(gc){const e=gc-m.chest,t='Chest, '+e.toFixed(1)+'" of ease';
+    h+=e<1?v(t,'Too tight. It will pull across the chest. Size up.','var(--bad)'):e<3?v(t,'Very slim. Works if you are not layering under it.','var(--warn)'):e<6?v(t,'The sweet spot. Fitted, with room for a tee underneath.','var(--sand)'):e<9?v(t,'Relaxed. Good for a hoodie, too much for a slim shirt.','var(--warn)'):v(t,'Too big. It will look sloppy. Size down.','var(--bad)');}
+  if(gs&&m.shoulder){const d=gs-m.shoulder,t='Shoulder, '+(d>0?'+':'')+d.toFixed(1)+'"';
+    h+=d<-0.5?v(t,'Too narrow. A tailor cannot fix this. Do not buy it.','var(--bad)'):d<=0.75?v(t,'Correct. The seam lands on your shoulder bone.','var(--sand)'):d<=1.5?v(t,'Slightly wide. Fine on a relaxed jacket, wrong on a blazer.','var(--warn)'):v(t,'Far too wide. The seam will droop. This cannot be tailored out.','var(--bad)');}
+  out.innerHTML=h||'<div class="sub" style="margin-top:12px;color:var(--warn)">Enter at least a garment chest.</div>';
+}
 
-document.getElementById('pf').addEventListener('change',function(e){
-  const f=e.target.files[0];if(!f||photoIdx===null)return;
-  const r=new FileReader();
-  r.onload=ev=>{
-    const im=new Image();
-    im.onload=()=>{
-      const MX=600;let w=im.width,h=im.height;
-      if(w>h&&w>MX){h=h*MX/w;w=MX;}else if(h>MX){w=w*MX/h;h=MX;}
-      const c=document.createElement('canvas');c.width=w;c.height=h;
-      c.getContext('2d').drawImage(im,0,0,w,h);
-      W.closet[photoIdx].img=c.toDataURL('image/jpeg',0.7);
-      if(S('closet',W.closet))toast('Photo saved');else{delete W.closet[photoIdx].img;toast('Storage full');}
-      rCloset();
-    };
-    im.src=ev.target.result;
-  };
-  r.readAsDataURL(f);e.target.value='';
+/* ── MORE ── */
+function rMore(){
+  const s=sub.more;
+  const T={care:['Care','What makes a $190 boot last five years.'],rules:['The rules','The outfit engine enforces every one.'],backup:['Backup','Your closet lives in this browser only.']}[s];
+  let h='<div class="hd"><div class="dt"><span>More</span></div><h1>'+T[0]+'.<br><span>'+T[1]+'</span></h1></div>';
+  h+='<div class="filt">'+[['care','Care'],['rules','Rules'],['backup','Backup']].map(f=>'<button class="'+(s===f[0]?'on':'')+'" data-a="sub" data-t="more" data-v="'+f[0]+'">'+f[1]+'</button>').join('')+'</div>';
+  if(s==='care'){
+    CARE.forEach(c=>{const key=c.c.toLowerCase().replace(/[^a-z]+/g,'_'),last=W.care[key],d=daysSince(last);let msg,cls='';
+      if(c.d>0){if(d===null){msg='Not logged yet';cls=' warn';}else{const due=c.d-d;msg=due<0?'Overdue by '+(-due)+' days':due<7?'Due in '+due+' days':'Due in '+due+' days';cls=due<0?' bad':due<7?' warn':' sand';}}else msg='Every wash';
+      h+='<div class="cd"><div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><h2>'+c.c+'</h2><span class="pill'+cls+'">'+msg+'</span></div><div class="sub" style="margin-top:8px">'+c.w+'</div><div class="sub">'+c.y+'</div>';
+      if(c.d>0)h+='<div class="acts"><button class="btn2" data-a="care" data-k="'+key+'">'+ico('check',16,2.4)+'Done today</button>'+(last?'<span class="k">Last done '+fmtD(last)+'</span>':'')+'</div>';
+      h+='</div>';});
+  }
+  else if(s==='rules'){RULES.forEach(r=>h+='<div class="cd note"><h2>'+sent(r[0])+'</h2><p>'+r[1]+'</p></div>');}
+  else{
+    let bytes=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.indexOf(V)===0)bytes+=(localStorage.getItem(k)||'').length;}}catch(e){}
+    const ph=W.closet.filter(p=>p.img).length,pct=Math.min(100,bytes/5242880*100);
+    h+='<div class="cd"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2>Storage</h2><span class="k num">'+Math.round(bytes/1024)+' KB of about 5,000</span></div><div class="tr"><b style="width:'+pct+'%"></b></div><div class="sub" style="margin-top:12px">'+W.closet.length+' pieces, '+ph+' with photos, '+W.wish.length+' on the wishlist, '+W.fav.length+' saved outfits. Photos take the space, about 50 KB each.</div></div>';
+    h+='<div class="cd note"><h2>Save a backup</h2><p>Clearing Safari data erases your closet. Save a file now and then, and use it to move to a new phone. Restoring replaces what is in the app.</p><div class="row2" style="margin-top:14px"><button class="btn sm" data-a="export">'+ico('down',18,2)+'Save backup</button><button class="btn alt sm" data-a="import">'+ico('up',18,2)+'Restore</button></div></div>';
+    if(W.sess.length){h+='<div class="cd"><h2>Shopping log</h2><div class="sub">$'+W.sess.reduce((a,b)=>a+(b.cost||0),0)+' across '+W.sess.length+' additions.</div><div style="margin-top:8px">';
+      W.sess.slice().reverse().slice(0,30).forEach(x=>h+='<div class="li"><div class="b"><div class="t">'+x.n+'</div><div class="x">'+fmtD(x.d)+(x.cost?', $'+x.cost:'')+'</div></div><div class="r gain" style="font-size:18px">+'+x.gain+'</div></div>');h+='</div></div>';}
+  }
+  $('more').innerHTML=h;
+}
+
+/* ── ADD / EDIT / CHECK sheet ── */
+let AF=null;
+function afNew(mode){return {mode:mode||'add',n:'',slot:'top',fit:'slim',stype:'',bk:'',c:'black',hex:null,price:'',img:null,base:null,ranked:null,share:null,spot:null,manual:false};}
+function openAdd(mode,seed){AF=Object.assign(afNew(mode),seed||{});rSheet();$('sheet').classList.add('on');$('sheet').scrollTop=0;document.body.style.overflow='hidden';}
+function closeSheet(){AF=null;PD=null;$('sheet').classList.remove('on');document.body.style.overflow='';}
+function afPiece(){return {base:AF.base||'custom',n:AF.n,slot:AF.slot,c:AF.c,fit:(AF.slot==='shoe'||AF.slot==='belt')?'-':AF.fit,stype:AF.slot==='shoe'?AF.stype:'',bk:AF.slot==='bottom'?AF.bk:'',form:AF.base&&B_(AF.base)?B_(AF.base).form:[1,2],price:parseFloat(AF.price)||0};}
+function rSheet(){
+  if(!AF)return;const A=AF,ed=A.mode==='edit',chk=A.mode==='check';
+  let h='<div class="sh"><span class="tt">'+(ed?'Edit piece':chk?'Should I buy it?':'Add a piece')+'</span><button class="rnd" data-a="sheetclose" aria-label="Close">'+ico('x',18,2)+'</button></div>';
+  h+='<div class="cd" style="margin-top:10px"><div class="shot"><div class="ph'+(A.img?' has':'')+'" id="af-ph"'+(A.img?' data-a="spot"':'')+'>'+(A.img?'<img src="'+A.img+'" alt="" id="af-img">'+(A.spot?'<i style="left:'+A.spot[0]*100+'%;top:'+A.spot[1]*100+'%"></i>':''):ico('cam',26))+'</div><div style="flex:1;display:flex;flex-direction:column;gap:8px;justify-content:center">';
+  h+='<button class="btn sm" data-a="scanopen">'+ico('scan',18)+'Scan with camera</button><button class="btn alt sm" data-a="choose">'+ico('img',18)+'Choose a photo</button>';
+  h+='<div class="k" style="line-height:1.45">'+(A.img?'Tap the photo to read a different spot.':'The colour is read for you.')+'</div></div></div>';
+  h+='<div class="det" style="margin-top:16px"><span class="c" style="background:'+(A.hex||CO[A.c].h)+'"></span><div style="flex:1"><div style="font-weight:600">'+cap(A.c)+'</div><div class="k">'+(A.manual?'Set by hand':A.ranked?'Read from the photo'+(A.share?', '+A.share+'% of the fabric':''):'Pick below, or scan it')+'</div></div></div>';
+  if(A.ranked&&!A.manual)h+='<div class="wrapc" style="margin-top:12px">'+A.ranked.map(g=>'<button class="chipb'+(g.c===A.c?' on':'')+'" data-a="afcol" data-c="'+g.c+'" data-keep="1"><i class="sw" style="background:'+CO[g.c].h+'"></i>'+cap(g.c)+' '+g.pct+'%</button>').join('')+'</div>';
+  h+='</div>';
+
+  if(!ed&&!chk)h+='<div class="sec"><span>Start from a basic</span></div><div class="filt">'+BASICS.map(b=>'<button class="'+(A.base===b.id?'on':'')+'" data-a="quick" data-id="'+b.id+'">'+b.n+'</button>').join('')+'</div>';
+
+  h+='<div class="cd">';
+  if(!chk)h+='<div class="fld" style="margin-top:0"><label for="af-n">Name</label><input class="inp" id="af-n" data-af="n" placeholder="Ribbed henley" value="'+A.n.replace(/"/g,'&quot;')+'" autocomplete="off"></div>';
+  h+='<div class="fld"'+(chk?' style="margin-top:0"':'')+'><span class="lab">What is it</span><div class="wrapc">'+Object.keys(SLOT).map(s=>'<button class="chipb'+(A.slot===s?' on':'')+'" data-a="afset" data-k="slot" data-v="'+s+'">'+SLOT[s]+'</button>').join('')+'</div></div>';
+  if(A.slot==='shoe'){h+='<div class="fld"><label for="af-st">Kind of shoe</label><select class="inp" id="af-st" data-af="stype"><option value="">Choose one</option>'+Object.keys(SHOES).map(k=>'<option value="'+k+'"'+(A.stype===k?' selected':'')+'>'+SHOES[k].n+'</option>').join('')+'</select>';
+    if(A.stype&&SHOES[A.stype]){const s=SHOES[A.stype];h+='<div class="k" style="margin-top:8px;line-height:1.5">'+FORM[s.form[0]]+(s.form.length>1?' to '+FORM[s.form[s.form.length-1]].toLowerCase():'')+'. Works with '+s.bottoms.map(x=>BOTTOMS[x].toLowerCase()).join(', ')+'. Like '+s.ex+'.</div>';}
+    h+='</div>';}
+  if(A.slot==='bottom')h+='<div class="fld"><span class="lab">Kind of bottom</span><div class="wrapc">'+Object.keys(BOTTOMS).map(k=>'<button class="chipb'+(A.bk===k?' on':'')+'" data-a="afset" data-k="bk" data-v="'+k+'">'+BOTTOMS[k]+'</button>').join('')+'</div></div>';
+  if(A.slot!=='shoe'&&A.slot!=='belt')h+='<div class="fld"><span class="lab">Fit</span><div class="wrapc">'+[['slim','Slim'],['reg','Regular'],['wide','Wide']].map(f=>'<button class="chipb'+(A.fit===f[0]?' on':'')+'" data-a="afset" data-k="fit" data-v="'+f[0]+'">'+f[1]+'</button>').join('')+'</div></div>';
+  h+='<div class="fld"><span class="lab">Colour</span><div class="sws">'+CK.map(c=>'<button class="'+(A.c===c?'on':'')+'" style="background:'+CO[c].h+'" data-a="afcol" data-c="'+c+'" aria-label="'+cap(c)+'"></button>').join('')+'</div></div>';
+  h+='<div class="fld"><label for="af-p">Price</label><input class="inp" id="af-p" data-af="price" type="number" inputmode="decimal" placeholder="0" value="'+A.price+'"></div>';
+
+  /* live verdict */
+  const hp=afPiece(),g=gainOf(hp,ed?A.id:null),match=W.closet.filter(p=>p.id!==A.id&&cmatch(p.c,A.c)).length,others=W.closet.filter(p=>p.id!==A.id).length;
+  const dup=W.closet.find(p=>p.id!==A.id&&p.slot===hp.slot&&p.c===hp.c&&((hp.stype||'')===(p.stype||''))&&(p.base===hp.base||hp.base==='custom'));
+  h+='<div class="verdict"><div class="gain">+'+g+'</div><div><div style="font-weight:600">'+(g>0?(ed?'Part of ':'Adds ')+g+' outfit'+(g===1?'':'s'):others?'No outfits from this yet':'Your first piece')+'</div><div class="k" style="margin-top:2px;line-height:1.45">'+(others?cap(A.c)+' goes with '+match+' of your '+others+' pieces.':'Add a top, a bottom and shoes to see outfits.')+(dup&&!ed?' You already own a '+dup.c+' '+SLOT[dup.slot].toLowerCase()+': '+dup.n+'.':'')+(hp.price&&g>0?' $'+(hp.price/g).toFixed(2)+' per outfit.':'')+'</div></div></div>';
+  h+='</div>';
+
+  h+='<div style="padding:6px 14px 0">';
+  if(ed)h+='<button class="btn" data-a="afsave">Save changes</button><div class="row2" style="margin-top:8px"><button class="btn alt sm" data-a="pieceout" data-id="'+A.id+'">See its outfits</button><button class="btn alt sm" style="color:var(--bad)" data-a="del" data-id="'+A.id+'">'+ico('trash',16)+'Delete</button></div>';
+  else h+='<button class="btn" data-a="afadd" data-dest="closet">'+(chk?'I bought it':'Add to closet')+'</button><button class="btn alt sm" style="margin-top:8px" data-a="afadd" data-dest="wish">'+(chk?'Save to wishlist':'Add to wishlist instead')+'</button>';
+  h+='</div>';
+  $('sheetin').innerHTML=h;
+}
+function applyRead(r,im,spot){if(!r)return;AF.c=r.color;AF.hex=r.hex;AF.ranked=r.ranked;AF.share=r.share;AF.manual=false;AF.spot=spot||null;if(im)AF.img=shrink(im);}
+
+/* ── piece detail = edit ── */
+let PD=null;
+function openPiece(id){const p=W.closet.find(x=>x.id===id);if(!p)return;
+  openAdd('edit',{id:p.id,n:p.n,slot:p.slot,fit:p.fit==='-'?'reg':p.fit,stype:p.stype||'',bk:p.bk||'',c:p.c,hex:p.hex||null,price:p.price||'',img:p.img||null,base:p.base==='custom'?null:p.base,manual:!p.hex});}
+
+/* ── live camera scanner ── */
+let stream=null,scanT=null,scanR=null;
+async function scanOpen(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('cf').setAttribute('capture','environment');$('cf').click();return;}
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280}},audio:false});}
+  catch(e){toast('Camera is blocked. Choose a photo instead.',1);return;}
+  const v=$('vid');v.srcObject=stream;$('scan').classList.add('on');try{await v.play();}catch(e){}
+  scanT=setInterval(()=>{if(!v.videoWidth)return;const r=detectFromImage(v,0.5,0.44*1);if(!r)return;scanR=r;
+    $('sc-c').style.background=r.hex;$('sc-n').textContent=cap(r.color);$('sc-s').textContent=r.ranked.slice(1).map(x=>cap(x.c)+' '+x.pct+'%').join(', ')||'Hold steady';},220);
+}
+function scanClose(){clearInterval(scanT);scanT=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}$('vid').srcObject=null;$('scan').classList.remove('on');}
+function scanShoot(){const v=$('vid');if(!v.videoWidth||!AF){scanClose();return;}
+  const r=detectFromImage(v,0.5,0.44)||scanR;applyRead(r,v,[0.5,0.44]);scanClose();rSheet();if(r)toast('Read '+cap(r.color));}
+
+/* ── tabs ── */
+const TABS=[['closet','shirt','Closet'],['outfits','layers','Outfits'],['shop','bag','Shop'],['fit','ruler','Fit'],['more','more','More']];
+function renderTabs(){$('tb').innerHTML=TABS.map(t=>'<button data-a="tab" data-v="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'" aria-label="'+t[2]+'"'+(tab===t[0]?' aria-current="page"':'')+'>'+ico(t[1],22)+'<span>'+t[2]+'</span></button>').join('');
+  $('fab').style.display=(tab==='closet'&&W.closet.length)||tab==='outfits'?'flex':'none';}
+function RA(){rCloset();rOutfits();rShop();rFit();rMore();renderTabs();}
+function go(t){tab=t;document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('on',x.id===t));RA();window.scrollTo(0,0);}
+
+function addPiece(p,dest){
+  p.id='p'+Date.now()+Math.floor(Math.random()*90+10);p.added=today();
+  if(dest==='wish'){W.wish.push(p);changed();toast('Saved to your wishlist');return 0;}
+  const before=outfits().length;p.wears=[];W.closet.push(p);GEN=null;const gain=outfits().length-before;
+  W.sess.push({d:today(),n:p.n+', '+p.c,cost:p.price||0,gain:gain});changed();
+  toast(gain>0?'Added. '+gain+' new outfit'+(gain===1?'':'s')+'.':'Added to your closet');return gain;
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v;
+  if(a==='tab')go(v);
+  else if(a==='sub'){sub[b.dataset.t]=v;RA();window.scrollTo(0,0);}
+  else if(a==='cf'){cf=v;rCloset();}
+  else if(a==='of'){of=v;rOutfits();}
+  else if(a==='ofclear'){ofPiece=null;rOutfits();}
+  else if(a==='season'){W.season=v;S('season',v);RA();}
+  else if(a==='shuf'){shuf++;rCloset();}
+  else if(a==='fav'){const k=b.dataset.k,i=W.fav.indexOf(k);if(i>-1)W.fav.splice(i,1);else W.fav.push(k);SVA();RA();}
+  else if(a==='wear'){const o=outfits().find(x=>x.key===b.dataset.k);if(!o)return;const ids=pieces(o).map(p=>p.id),d=today();
+    W.closet.forEach(p=>{if(ids.indexOf(p.id)>-1){if(!p.wears)p.wears=[];p.wears.push(d);}});changed();
+    toast('Logged. Cost per wear updated.',0,()=>{W.closet.forEach(p=>{if(ids.indexOf(p.id)>-1){const i=p.wears.lastIndexOf(d);if(i>-1)p.wears.splice(i,1);}});changed();});}
+  else if(a==='piece')openPiece(b.dataset.id);
+  else if(a==='pieceout'){ofPiece=b.dataset.id;of='all';closeSheet();go('outfits');}
+  else if(a==='addopen')openAdd(b.dataset.mode||'add');
+  else if(a==='sheetclose')closeSheet();
+  else if(a==='afset'){AF[b.dataset.k]=v;if(b.dataset.k==='slot')AF.base=null;rSheet();}
+  else if(a==='afcol'){AF.c=b.dataset.c;if(!b.dataset.keep){AF.manual=true;AF.hex=null;}rSheet();}
+  else if(a==='quick'){const bd=B_(b.dataset.id);if(AF.base===bd.id){AF.base=null;rSheet();return;}
+    AF.base=bd.id;AF.n=bd.n;AF.slot=bd.slot;AF.fit=bd.fit==='-'?'reg':bd.fit;if(!AF.price)AF.price=bd.price;
+    AF.stype=({b2:'boot_dress',b8:'sneaker_retro'})[bd.id]||'';AF.bk=({b1:'trouser',b10:'jean'})[bd.id]||'';
+    if(!AF.ranked){AF.c=bd.cols[0];AF.manual=true;}rSheet();}
+  else if(a==='choose'){$('cf').removeAttribute('capture');$('cf').click();}
+  else if(a==='scanopen')scanOpen();
+  else if(a==='scanclose')scanClose();
+  else if(a==='scanshoot')scanShoot();
+  else if(a==='spot'){const im=$('af-img');if(!im)return;const r=im.getBoundingClientRect();
+    /* map the tap through object-fit:cover back to the photo */
+    const iw=im.naturalWidth,ih=im.naturalHeight,sc=Math.max(r.width/iw,r.height/ih),ox=(iw*sc-r.width)/2,oy=(ih*sc-r.height)/2;
+    const fx=(e.clientX-r.left+ox)/(iw*sc),fy=(e.clientY-r.top+oy)/(ih*sc);
+    const res=detectFromImage(im,fx,fy);applyRead(res,null,[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]);rSheet();if(res)toast('Read '+cap(res.color));}
+  else if(a==='afadd'){const p=afPiece();if(AF.mode==='check'&&!p.n)p.n=cap(p.c)+' '+(p.stype?SHOES[p.stype].n:p.bk?BOTTOMS[p.bk]:SLOT[p.slot]).toLowerCase();
+    if(!p.n.trim()){toast('Give it a name',1);const n=$('af-n');if(n)n.focus();return;}
+    if(AF.img)p.img=AF.img;if(AF.hex&&!AF.manual)p.hex=AF.hex;if(!p.stype)delete p.stype;else p.form=SHOES[p.stype].form.slice();if(!p.bk)delete p.bk;
+    const dest=b.dataset.dest;closeSheet();addPiece(p,dest);}
+  else if(a==='afsave'){const p=W.closet.find(x=>x.id===AF.id);if(!p)return;const n=afPiece();if(!n.n.trim()){toast('Give it a name',1);return;}
+    p.n=n.n;p.slot=n.slot;p.c=n.c;p.fit=n.fit;p.price=n.price;if(n.stype){p.stype=n.stype;p.form=SHOES[n.stype].form.slice();}else delete p.stype;if(n.bk)p.bk=n.bk;else delete p.bk;
+    if(AF.img)p.img=AF.img;if(AF.manual)delete p.hex;else if(AF.hex)p.hex=AF.hex;closeSheet();changed();toast('Saved');}
+  else if(a==='del'){const i=W.closet.findIndex(x=>x.id===b.dataset.id);if(i<0)return;const it=W.closet.splice(i,1)[0];closeSheet();changed();
+    toast(it.n+' deleted',0,()=>{W.closet.splice(i,0,it);changed();});}
+  else if(a==='bought'){const bd=B_(b.dataset.b),c=b.dataset.c;const dup=W.closet.some(p=>p.base===bd.id&&p.c===c);
+    const p={base:bd.id,n:bd.n,slot:bd.slot,c:c,form:bd.form.slice(),fit:bd.fit,price:bd.price};const st=({b2:'boot_dress',b8:'sneaker_retro'})[bd.id],bk=({b1:'trouser',b10:'jean'})[bd.id];if(st){p.stype=st;p.form=SHOES[st].form.slice();}if(bk)p.bk=bk;
+    const wi=W.wish.findIndex(x=>x.base===bd.id);if(wi>-1)W.wish.splice(wi,1);addPiece(p,'closet');if(dup)toast('Added. You already had one in '+c+'.');}
+  else if(a==='wishbasic'){const bd=B_(b.dataset.id);if(W.wish.some(p=>p.base===bd.id)){toast('Already on your wishlist');return;}
+    addPiece({base:bd.id,n:bd.n,slot:bd.slot,c:b.dataset.c||bd.cols[0],form:bd.form.slice(),fit:bd.fit,price:bd.price,links:bd.buy.map(x=>({store:x[0],label:x[1],price:x[2],url:x[3]}))},'wish');}
+  else if(a==='wbuy'){const it=W.wish.splice(+b.dataset.i,1)[0];if(!it)return;delete it.url;delete it.store;delete it.links;addPiece(it,'closet');}
+  else if(a==='wdel'){const i=+b.dataset.i,it=W.wish.splice(i,1)[0];changed();toast('Removed',0,()=>{W.wish.splice(i,0,it);changed();});}
+  else if(a==='cm'){if(b.dataset.w==='a')cmA=b.dataset.c;else cmB=b.dataset.c;rFit();}
+  else if(a==='fitcheck')fitCheck();
+  else if(a==='care'){W.care[b.dataset.k]=today();SVA();rMore();toast('Logged');}
+  else if(a==='export'){const blob=new Blob([JSON.stringify({app:'wardrobe',v:V,saved:today(),closet:W.closet,wish:W.wish,fav:W.fav,meas:W.meas,care:W.care,sess:W.sess,season:W.season})],{type:'application/json'});
+    const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download='wardrobe-backup-'+today()+'.json';l.click();URL.revokeObjectURL(u);toast('Backup saved');}
+  else if(a==='import')$('impf').click();
 });
-
-/* camera capture for the ADD form → detect colour + thumbnail */
-document.getElementById('cf').addEventListener('change',function(e){
-  const f=e.target.files[0];if(!f)return;
-  const r=new FileReader();
-  r.onload=ev=>{
-    const im=new Image();
-    im.onload=()=>{
-      /* colour detection off the full-res centre patch */
-      const res=detectFromImage(im);
-      setDetected(res.color,res.rgb,res.ranked);
-      /* compressed thumbnail for storage */
-      const MX=600;let w=im.width,h=im.height;
-      if(w>h&&w>MX){h=h*MX/w;w=MX;}else if(h>MX){w=w*MX/h;h=MX;}
-      const c=document.createElement('canvas');c.width=w;c.height=h;
-      c.getContext('2d').drawImage(im,0,0,w,h);
-      capImg=c.toDataURL('image/jpeg',0.7);
-      const th=document.getElementById('a-thumb');
-      if(th)th.innerHTML='<img src="'+capImg+'">';
-      toast('Read: '+cap(res.color)+(res.balanced?' · balanced':''));
-    };
-    im.src=ev.target.result;
-  };
-  r.readAsDataURL(f);e.target.value='';
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.af&&AF){AF[t.dataset.af]=t.value;if(t.tagName==='SELECT')rSheet();}
+  else if(t.dataset.meas){const v=parseFloat(t.value);if(isNaN(v))delete W.meas[t.dataset.meas];else W.meas[t.dataset.meas]=v;SVA();}
 });
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.af==='price'&&AF)rSheet();if(t.dataset.meas)rFit();});
+$('cf').addEventListener('change',e=>{const f=e.target.files[0];if(!f||!AF)return;const r=new FileReader();
+  r.onload=ev=>{const im=new Image();im.onload=()=>{if(!AF)return;const res=detectFromImage(im);applyRead(res,im,null);rSheet();if(res)toast('Read '+cap(res.color)+(res.balanced?', light corrected':''));};im.src=ev.target.result;};
+  r.readAsDataURL(f);e.target.value='';});
+$('impf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(!d||!Array.isArray(d.closet))throw 0;
+    W.closet=d.closet;W.wish=d.wish||[];W.fav=d.fav||[];W.meas=d.meas||{};W.care=d.care||{};W.sess=d.sess||[];W.season=d.season||'all';changed();toast('Restored '+W.closet.length+' pieces');}
+    catch(err){toast('That is not a wardrobe backup file.',1);}};
+  r.readAsText(f);e.target.value='';});
 
-document.querySelectorAll('nav button').forEach(b=>{
-  b.addEventListener('click',()=>{
-    document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
-    document.querySelectorAll('.pn').forEach(x=>x.classList.remove('on'));
-    b.classList.add('on');
-    document.getElementById(b.dataset.t).classList.add('on');
-    RA();
-    window.scrollTo({top:0,behavior:'smooth'});
-  });
-});
+$('fab').innerHTML=ico('plus',20,2.4)+'Add';$('scanx').innerHTML=ico('x',18,2);$('scanbtn').innerHTML=ico('cam',18)+'Use this colour';
 RA();
-window.W=W;window.gen=gen;window.cmatch=cmatch;window.BASICS=BASICS;window.sizeFor=sizeFor;
-window.nearestColor=nearestColor;window.detectFromImage=detectFromImage;
 </script>
 </body>
 </html>
