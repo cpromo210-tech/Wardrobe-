@@ -1,0 +1,56 @@
+# Wardrobe: read this first
+
+A menswear closet app. It reads a garment's colour with the camera, builds outfits that follow real style rules, and shows which purchase adds the most outfits.
+
+- Live: https://cpromo210-tech.github.io/Wardrobe-/
+- Owner: Nate (cpromo210-tech). He uses this app daily on his iPhone as a Home Screen web app, with his real closet in it.
+- Read `HANDOFF.md` next for the current state, data model and what to build next.
+- Long-term goal: turn this into a real app other people pay for (App Store and Google Play). Build every change to that standard.
+- Market research: the owner's vault note `Projects/Software/App Research/Wardrobe.md`.
+
+## Saved data: never break it
+- localStorage prefix: `wd1`. Keys: `wd1_closet`, `wd1_wish`, `wd1_fav`, `wd1_meas`, `wd1_care`, `wd1_sess`, `wd1_season`, `wd1_shoeFilter`.
+- Do not rename the prefix. Do not change field names without a migration that reads the old shape.
+- Old saved outfits are keyed by piece ids (`top|bottom|shoe|layer|belt`). Keep `o.key` the same format.
+
+## Test
+```
+npm install
+npm test
+```
+`tests/app.test.js` loads `index.html` in jsdom with a sample closet and clicks through every tab, the add sheet, edit, delete and undo, wear logging, wishlist, Next buy, measurements, fit check, the colour matcher, care, backup, and the colour reader. It must end with `0 fail`.
+
+The live camera scanner (`getUserMedia`) cannot run in jsdom. Test it on a real phone after any change to it.
+
+## Hard rules (every change)
+1. The app is one self-contained file: `index.html` at the repo root. No build step, no external scripts except the Google Fonts link. It must work offline.
+2. Never rename the localStorage prefix (see "Saved data" below). The owner's real data lives under it on his iPhone. Changing it wipes his app.
+3. Never use `confirm()`, `alert()` or `prompt()`. iOS home-screen apps block them. Use two-tap in-page confirms and the toast with Undo.
+4. Save on every change. If a save fails (storage full), show a loud red toast. Never fail silently.
+5. Dates are local: build `YYYY-MM-DD` from `getFullYear/getMonth/getDate`. Never `toISOString()` (it gives the wrong day at night in Texas).
+6. Inputs are 16px or larger so iPhone does not zoom.
+7. Copy: plain words, sentence case, short active sentences. No em dashes, no en dashes, no middle dots, no emoji icons. Icons are inline lucide SVG paths.
+8. Click handling is delegated through `data-a="action"` attributes. No inline `onclick`.
+9. Never remove a feature the app already has unless the owner says so.
+10. Any change to how it looks: take 390x844 screenshots (Playwright, deviceScaleFactor 2) and show the owner BEFORE shipping.
+11. Run the tests before saying something works. Add a test for every new feature.
+12. Never touch anything ADMT (the ADMT vault, admt-* repos, ADMT data).
+13. Ask the owner before anything that costs money, creates an account, or changes DNS or settings.
+
+## How to work and ship
+- Work on a branch. Commit to `main` only when the owner says "ship".
+- Before shipping, tag the current live version so it can be restored: `git tag keep-YYYYMMDD && git push origin --tags`.
+- GitHub Pages publishes `index.html` from `main` within about a minute. The URL never changes, so the owner's Home Screen icon keeps working.
+- After every ship, give the owner the live link and tell him to pull down to refresh once.
+- Commit messages: short, what changed and why.
+
+## Design system: Graphite (approved Nov 2026)
+True black, graphite cards, one sand accent. Hanken Grotesk (Google Fonts, system fallback).
+```
+--bg:#000; --card:#131313; --card2:#1C1C1C; --line:#1F1F1F; --line2:#2E2E2E;
+--txt:#F4F2EE; --mid:#8F8B84; --dim:#55524D; --sand:#DCC7A3; --ink:#16130E;
+--warn:#E0A458; --bad:#E5675B
+```
+Cards: radius 22px, 1px border. Header: a small muted line, then a 28px sentence headline with a muted second line. Floating pill tab bar at the bottom (active tab is a light pill with icon and label; others icon only). Segmented pill controls. Minimum font 12px. Safe-area insets, theme-color and apple-mobile-web-app metas, `prefers-reduced-motion`, `:focus-visible`.
+The owner's taste: professional, not cartoony, not "AI looking", likes black. Look at popular real apps for reference, not templates.
+

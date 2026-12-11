@@ -1,0 +1,6 @@
+{
+  "name": "wardrobe",
+  "private": true,
+  "scripts": { "test": "node tests/app.test.js" },
+  "devDependencies": { "jsdom": "31.0.1" }
+}
