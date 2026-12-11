@@ -4,7 +4,7 @@ A menswear closet app. It reads a garment's colour with the camera, builds outfi
 
 - Live: https://cpromo210-tech.github.io/Wardrobe-/
 - Owner: Nate (cpromo210-tech). He uses this app daily on his iPhone as a Home Screen web app, with his real closet in it.
-- Read `HANDOFF.md` next for the current state, data model and what to build next.
+- Read `HANDOFF.md` next for the current state, data model and what to build next, then `docs/DIRECTION.md` for where the app is going. DIRECTION wins where they differ.
 - Long-term goal: turn this into a real app other people pay for (App Store and Google Play). Build every change to that standard.
 - Market research: the owner's vault note `Projects/Software/App Research/Wardrobe.md`.
 
