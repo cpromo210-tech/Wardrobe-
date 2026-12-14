@@ -12,18 +12,22 @@ A menswear closet app. It reads a garment's colour with the camera, builds outfi
 - localStorage prefix: `wd1`. Keys: `wd1_closet`, `wd1_wish`, `wd1_fav`, `wd1_meas`, `wd1_care`, `wd1_sess`, `wd1_season`, `wd1_shoeFilter`.
 - Do not rename the prefix. Do not change field names without a migration that reads the old shape.
 - Old saved outfits are keyed by piece ids (`top|bottom|shoe|layer|belt`). Keep `o.key` the same format.
+- Photos live in IndexedDB: database `wd1_photos`, store `img`, one `{id, img}` record per piece id. In memory each piece still has `p.img`; `SVA()` saves the lists without it and `phSync()` writes the photos. Old data with `img` inside `wd1_closet` is moved by `phBoot()` on first open, and only after the photos are read back and match. If IndexedDB fails, photos stay in localStorage as before.
+- Backup files carry photos inline (`img` on each piece), so old and new backups restore the same way.
 
 ## Test
 ```
 npm install
 npm test
 ```
+`tests/photos.test.js` seeds old wd1 data with photos and proves the move to IndexedDB, backup and restore lose nothing. It uses `tests/fake-idb.js`, because jsdom has no IndexedDB.
+
 `tests/app.test.js` loads `index.html` in jsdom with a sample closet and clicks through every tab, the add sheet, edit, delete and undo, wear logging, wishlist, Next buy, measurements, fit check, the colour matcher, care, backup, and the colour reader. It must end with `0 fail`.
 
 The live camera scanner (`getUserMedia`) cannot run in jsdom. Test it on a real phone after any change to it.
 
 ## Hard rules (every change)
-1. The app is one self-contained file: `index.html` at the repo root. No build step, no external scripts except the Google Fonts link. It must work offline.
+1. The app is `index.html` at the repo root, plus the Home Screen files beside it: `manifest.webmanifest`, `sw.js` (service worker, so it opens offline) and `icons/`. No build step, no external scripts except the Google Fonts link. It must work offline. If you add a file the app needs, add it to `CORE` in `sw.js` and bump `CACHE`.
 2. Never rename the localStorage prefix (see "Saved data" below). The owner's real data lives under it on his iPhone. Changing it wipes his app.
 3. Never use `confirm()`, `alert()` or `prompt()`. iOS home-screen apps block them. Use two-tap in-page confirms and the toast with Undo.
 4. Save on every change. If a save fails (storage full), show a loud red toast. Never fail silently.

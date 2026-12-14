@@ -7,6 +7,20 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Wardrobe">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1260x2736.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-750x1334.png">
 <title>Wardrobe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -565,7 +579,43 @@ const kindOf=p=>p.stype?SHOES[p.stype].n:(p.slot==='bottom'?BOTTOMS[bottomKind(p
 const fmtD=d=>{const x=new Date(d+'T00:00:00');return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][x.getMonth()]+' '+x.getDate();};
 function toast(m,bad,undo){const t=$('toast');t.innerHTML='<span></span>';t.firstChild.textContent=m;if(undo){const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>{undo();t.className='toast';};t.appendChild(b);}
   t.className='toast show'+(bad?' bad':'');clearTimeout(toast.t);toast.t=setTimeout(()=>t.className='toast',undo?5000:bad?3600:1800);}
-function SVA(){const ok=S('closet',W.closet)&S('wish',W.wish)&S('fav',W.fav)&S('meas',W.meas)&S('care',W.care)&S('sess',W.sess)&S('season',W.season);
+/* ── PHOTOS ──
+   Photos live in IndexedDB (database wd1_photos, store img, one record {id,img} per piece id).
+   The small data stays in localStorage. In memory every piece keeps p.img, so the screens are unchanged.
+   Old data had p.img inside wd1_closet and wd1_wish. phBoot copies those photos to IndexedDB, reads them
+   back to prove they arrived, and only then saves the lists without them. If IndexedDB is missing or fails,
+   nothing is moved and photos stay in localStorage exactly as before. */
+const PH={db:null,ok:false,loaded:false,have:{},ready:Promise.resolve()};
+function phOpen(){return new Promise((res,rej)=>{if(!window.indexedDB)return rej(0);let q;try{q=indexedDB.open(V+'_photos',1);}catch(e){return rej(e);}
+  q.onupgradeneeded=()=>q.result.createObjectStore('img',{keyPath:'id'});q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);q.onblocked=()=>rej(0);});}
+function phTx(mode,fn){return new Promise((res,rej)=>{const t=PH.db.transaction('img',mode),r=fn(t.objectStore('img'));
+  t.oncomplete=()=>res(r&&r.result);t.onerror=t.onabort=()=>rej(t.error||0);});}
+function phAll(){return phTx('readonly',st=>st.getAll()).then(a=>{const m={};(a||[]).forEach(x=>{if(x&&x.id)m[x.id]=x.img;});return m;});}
+const phItems=()=>W.closet.concat(W.wish);
+const bare=a=>PH.ok?a.map(p=>{if(!p.img)return p;const q=Object.assign({},p);delete q.img;return q;}):a;
+async function phBoot(){
+  try{PH.db=await phOpen();}catch(e){PH.db=null;PH.loaded=true;return 0;}
+  try{
+    const old=phItems().filter(p=>p.img);
+    if(old.length){old.forEach((p,i)=>{if(!p.id)p.id='p'+Date.now()+i;});
+      await phTx('readwrite',st=>{old.forEach(p=>st.put({id:p.id,img:p.img}));});}
+    const all=await phAll();
+    if(old.some(p=>all[p.id]!==p.img))throw 0;
+    PH.have=all;phItems().forEach(p=>{if(!p.img&&all[p.id])p.img=all[p.id];});
+    PH.ok=true;PH.loaded=true;
+    if(old.length&&!SVA())PH.ok=false;
+    if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+    return 1;
+  }catch(e){PH.db=null;PH.ok=false;PH.loaded=true;return 0;}
+}
+function phSync(){if(!PH.ok)return;const want={};phItems().forEach(p=>{if(p.img&&p.id)want[p.id]=p.img;});
+  const put=Object.keys(want).filter(k=>PH.have[k]!==want[k]),del=Object.keys(PH.have).filter(k=>!(k in want));
+  if(!put.length&&!del.length)return;put.forEach(k=>PH.have[k]=want[k]);del.forEach(k=>delete PH.have[k]);
+  phTx('readwrite',st=>{put.forEach(k=>st.put({id:k,img:want[k]}));del.forEach(k=>st.delete(k));})
+    .catch(()=>{put.forEach(k=>delete PH.have[k]);toast('Photo not saved. Storage is full. Back up, then remove some photos.',1);});}
+const whenPh=fn=>PH.loaded?fn():PH.ready.then(fn);
+function SVA(){const ok=S('closet',bare(W.closet))&S('wish',bare(W.wish))&S('fav',W.fav)&S('meas',W.meas)&S('care',W.care)&S('sess',W.sess)&S('season',W.season);
+  phSync();
   if(!ok)toast('Not saved. Storage is full. Back up, then remove some photos.',1);return ok;}
 function seasonF(all){return W.season==='hot'?all.filter(o=>!o.layer||o.layer.base==='b13'):W.season==='cool'?all.filter(o=>o.layer):all;}
 let GEN=null;const outfits=()=>GEN||(GEN=gen(W.closet));
@@ -780,8 +830,9 @@ function rMore(){
   else{
     let bytes=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.indexOf(V)===0)bytes+=(localStorage.getItem(k)||'').length;}}catch(e){}
     const ph=W.closet.filter(p=>p.img).length,pct=Math.min(100,bytes/5242880*100);
-    h+='<div class="cd"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2>Storage</h2><span class="k num">'+Math.round(bytes/1024)+' KB of about 5,000</span></div><div class="tr"><b style="width:'+pct+'%"></b></div><div class="sub" style="margin-top:12px">'+W.closet.length+' pieces, '+ph+' with photos, '+W.wish.length+' on the wishlist, '+W.fav.length+' saved outfits. Photos take the space, about 50 KB each.</div></div>';
-    h+='<div class="cd note"><h2>Save a backup</h2><p>Clearing Safari data erases your closet. Save a file now and then, and use it to move to a new phone. Restoring replaces what is in the app.</p><div class="row2" style="margin-top:14px"><button class="btn sm" data-a="export">'+ico('down',18,2)+'Save backup</button><button class="btn alt sm" data-a="import">'+ico('up',18,2)+'Restore</button></div></div>';
+    const pkb=Math.round(Object.keys(PH.have).reduce((a,k)=>a+(PH.have[k]||'').length,0)/1024);
+    h+='<div class="cd"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2>Storage</h2><span class="k num">'+Math.round(bytes/1024)+' KB of about 5,000</span></div><div class="tr"><b style="width:'+pct+'%"></b></div><div class="sub" style="margin-top:12px">'+W.closet.length+' pieces, '+ph+' with photos, '+W.wish.length+' on the wishlist, '+W.fav.length+' saved outfits. '+(PH.ok?'Photos are kept in their own store, so they no longer fill this bar. They use about '+pkb.toLocaleString()+' KB.':'Photos take the space, about 50 KB each.')+'</div></div>';
+    h+='<div class="cd note"><h2>Save a backup</h2><p>Clearing Safari data erases your closet. Save a file now and then, and use it to move to a new phone. The file includes your photos. Restoring replaces what is in the app.</p><div class="row2" style="margin-top:14px"><button class="btn sm" data-a="export">'+ico('down',18,2)+'Save backup</button><button class="btn alt sm" data-a="import">'+ico('up',18,2)+'Restore</button></div></div>';
     if(W.sess.length){h+='<div class="cd"><h2>Shopping log</h2><div class="sub">$'+W.sess.reduce((a,b)=>a+(b.cost||0),0)+' across '+W.sess.length+' additions.</div><div style="margin-top:8px">';
       W.sess.slice().reverse().slice(0,30).forEach(x=>h+='<div class="li"><div class="b"><div class="t">'+x.n+'</div><div class="x">'+fmtD(x.d)+(x.cost?', $'+x.cost:'')+'</div></div><div class="r gain" style="font-size:18px">+'+x.gain+'</div></div>');h+='</div></div>';}
   }
@@ -916,8 +967,9 @@ document.addEventListener('click',e=>{
   else if(a==='cm'){if(b.dataset.w==='a')cmA=b.dataset.c;else cmB=b.dataset.c;rFit();}
   else if(a==='fitcheck')fitCheck();
   else if(a==='care'){W.care[b.dataset.k]=today();SVA();rMore();toast('Logged');}
-  else if(a==='export'){const blob=new Blob([JSON.stringify({app:'wardrobe',v:V,saved:today(),closet:W.closet,wish:W.wish,fav:W.fav,meas:W.meas,care:W.care,sess:W.sess,season:W.season})],{type:'application/json'});
-    const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download='wardrobe-backup-'+today()+'.json';l.click();URL.revokeObjectURL(u);toast('Backup saved');}
+  else if(a==='export')whenPh(()=>{const blob=new Blob([JSON.stringify({app:'wardrobe',v:V,saved:today(),closet:W.closet,wish:W.wish,fav:W.fav,meas:W.meas,care:W.care,sess:W.sess,season:W.season})],{type:'application/json'});
+    const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download='wardrobe-backup-'+today()+'.json';l.click();setTimeout(()=>URL.revokeObjectURL(u),4000);
+    const n=phItems().filter(p=>p.img).length;toast('Backup saved'+(n?' with '+n+' photo'+(n===1?'':'s'):''));});
   else if(a==='import')$('impf').click();
 });
 document.addEventListener('input',e=>{
@@ -930,13 +982,16 @@ $('cf').addEventListener('change',e=>{const f=e.target.files[0];if(!f||!AF)retur
   r.onload=ev=>{const im=new Image();im.onload=()=>{if(!AF)return;const res=detectFromImage(im);applyRead(res,im,null);rSheet();if(res)toast('Read '+cap(res.color)+(res.balanced?', light corrected':''));};im.src=ev.target.result;};
   r.readAsDataURL(f);e.target.value='';});
 $('impf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
-  r.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(!d||!Array.isArray(d.closet))throw 0;
-    W.closet=d.closet;W.wish=d.wish||[];W.fav=d.fav||[];W.meas=d.meas||{};W.care=d.care||{};W.sess=d.sess||[];W.season=d.season||'all';changed();toast('Restored '+W.closet.length+' pieces');}
-    catch(err){toast('That is not a wardrobe backup file.',1);}};
+  r.onload=ev=>{let d;try{d=JSON.parse(ev.target.result);if(!d||!Array.isArray(d.closet))throw 0;}catch(err){toast('That is not a wardrobe backup file.',1);return;}
+    whenPh(()=>{W.closet=d.closet;W.wish=d.wish||[];W.fav=d.fav||[];W.meas=d.meas||{};W.care=d.care||{};W.sess=d.sess||[];W.season=d.season||'all';changed();
+      const n=phItems().filter(p=>p.img).length;toast('Restored '+W.closet.length+' pieces'+(n?' and '+n+' photo'+(n===1?'':'s'):''));});};
   r.readAsText(f);e.target.value='';});
 
 $('fab').innerHTML=ico('plus',20,2.4)+'Add';$('scanx').innerHTML=ico('x',18,2);$('scanbtn').innerHTML=ico('cam',18)+'Use this colour';
-RA();
+if(!window.indexedDB)RA();
+else{const first=setTimeout(RA,500);
+  PH.ready=phBoot().then(()=>{clearTimeout(first);GEN=null;RA();});}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
 </html>

@@ -41,14 +41,15 @@ The add and edit sheet:
   2. Each pixel is bucketed to its nearest palette colour in CIELAB.
   3. The biggest bucket wins.
   - `readColor`, `detectFromImage(im, fx, fy)`.
-- Photos are shrunk to 600px JPEG at quality 0.7 and stored inside the piece (`img`). About 50 KB each. localStorage caps at about 5 MB, so photos are the storage limit.
+- Photos are shrunk to 600px JPEG at quality 0.7, about 50 KB each. Since Dec 2026 they are stored in IndexedDB (`wd1_photos`), not localStorage, so they no longer hit the 5 MB cap. See CLAUDE.md, "Saved data".
 
 ## Piece shape
 `{id, base, n, slot, c, hex?, form:[1..3], fit, price, img?, wears:[dates], added, stype?, bk?}`. Wishlist items may also carry `links:[{store,label,price,url}]`.
 
 ## Known gaps and risks
 - Everything lives in one browser's localStorage. There is no account and no sync, so clearing Safari data erases the closet. Backup is manual.
-- Photos fill storage fast. A real app needs file storage (IndexedDB now, cloud storage later).
+- Photos are in IndexedDB now. Cloud storage comes with sign-in later.
+- The app has a manifest, Home Screen icon, iPhone splash screens and a service worker, so it opens offline. The service worker fetches the page fresh when online, so new versions still arrive on the next open.
 - The camera scanner has not been tested on many phones.
 - Menswear only. Women's pieces (dresses, skirts, heels) are not modelled.
 - No background removal on photos.
