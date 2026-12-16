@@ -1,8 +1,16 @@
-STATUS: IN USE by Claude Code on claude/expo-rebuild since 2026-12-16 13:14
+STATUS: FREE
 
 # HANDOFF (newest entry on top)
 
 Each entry: date, tool, branch, what got done, what is half-done, exact next step, anything broken, commands to verify. The first line is the lock (see AGENTS.md, Session protocol).
+
+## 2026-12-16 Claude Code, branch claude/expo-rebuild (Phase 1 of the Expo rebuild)
+- Decision: Nate chose to rebuild in Expo + React Native (TypeScript, Expo Router). The web app at the repo root stays live and untouched until the Expo app matches every feature. His closet moves over through the Backup file.
+- Done: Expo SDK 58 app in `app/` (routes in `app/src/app`). Design tokens in `app/src/theme/tokens.ts` (the only place for colours, type, spacing, radius, springs). Engine moved to `app/src/engine/color.ts` and `outfits.ts`, same logic.
+- Tests: `app/tests/golden.test.ts` runs index.html's own engine in jsdom next to the TypeScript one (300 random closets, every colour pair, RGB cube, 80 tinted photos) and requires identical answers. `tokens.test.ts` checks contrast, type and tap sizes. Root `npm test` runs both suites.
+- Found: the white balance caps (0.75, 1.35) in readColor can never be reached, so they are dead code. Kept as is to match the web app.
+- Not done: nothing pushed. Phase 2 (data layer, photos as files, Backup import/export) waits for Nate's OK.
+- Verify: `npm test` at the root (47 + 9 pass). In app/: `npx tsc --noEmit`, `npx expo start` (open in Expo Go).
 
 ## 2026-12-14 Claude Code, branch setup/multi-agent
 - Done: shared setup so Claude Code, Codex and Gemini can each continue this app: AGENTS.md (rules for all three), CLAUDE.md and GEMINI.md pointers, this lock line, docs/HOW-IT-WORKS.md, docs/DECISIONS.md, docs/briefs/, wider .gitignore and .env.example (names only). The old CLAUDE.md app notes now live in AGENTS.md Part 1, unchanged.
