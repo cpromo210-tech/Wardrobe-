@@ -1,4 +1,4 @@
-STATUS: FREE
+STATUS: IN USE by Claude Code on claude/expo-rebuild since 2026-12-16 13:14
 
 # HANDOFF (newest entry on top)
 
