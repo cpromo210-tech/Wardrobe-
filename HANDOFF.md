@@ -1,13 +1,28 @@
-# Handoff: where Wardrobe stands (December 2026)
+STATUS: FREE
+
+# HANDOFF (newest entry on top)
+
+Each entry: date, tool, branch, what got done, what is half-done, exact next step, anything broken, commands to verify. The first line is the lock (see AGENTS.md, Session protocol).
+
+## 2026-12-14 Claude Code, branch setup/multi-agent
+- Done: shared setup so Claude Code, Codex and Gemini can each continue this app: AGENTS.md (rules for all three), CLAUDE.md and GEMINI.md pointers, this lock line, docs/HOW-IT-WORKS.md, docs/DECISIONS.md, docs/briefs/, wider .gitignore and .env.example (names only). The old CLAUDE.md app notes now live in AGENTS.md Part 1, unchanged.
+- Half-done: the local pre-push hook that blocks pushes to `main` comes in the next setup step.
+- Exact next step: Nate reviews this branch. Merge to `main` only on his OK, then tag it.
+- Broken: nothing known.
+- Verify: `npm install && npm test`
+
+---
+
+# Earlier notes (before the shared setup)
 
 Read `CLAUDE.md` first.
 
-## How it ships
+### How it ships
 - `index.html` on `main` is the live app. GitHub Pages serves it at https://cpromo210-tech.github.io/Wardrobe-/ about a minute after a push.
 - `.github/workflows/test.yml` runs the tests on every push and pull request.
 - The last ship was the Graphite redesign on Nov 28, 2026 (commit "Redesign wardrobe app: Graphite interface, live colour scanner, new features"). Before that, the live app was the older Bebas Neue / DM Mono design from July 2026 (commit eafd5f9). Both are in git history.
 
-## What it does today
+### What it does today
 Five tabs on the floating bar:
 - **Closet.** Headline outfit count. "Today's pick" favours the pieces worn least, with Wore it, Shuffle and Save. Stats: outfits, invested, wears, idle 60 days. Piece grid with photo or colour tile, wears and cost per wear. Filter by slot.
 - **Outfits.** Every valid outfit, with filters: saved, casual, smart casual, dressy, plus weather (any, hot with no layers, cool and layered). It can also show every outfit that uses one piece.
@@ -26,7 +41,7 @@ The add and edit sheet:
 - A live verdict shows how many outfits the piece adds, how many pieces it goes with, cost per outfit and a duplicate warning.
 - Edit, delete (with Undo in the toast), and "See its outfits".
 
-## The engine (do not change the rules without the owner)
+### The engine (do not change the rules without the owner)
 - `CO` is a 21-colour palette with hex, warm or cool, and pairing lists. `cmatch(a,b)` tests a pair.
 - `SHOES` has 10 shoe types, each with a formality range and the bottoms it is allowed with. `BOTTOMS` has trouser, chino, jean and short.
 - `valid(o)`:
@@ -41,18 +56,19 @@ The add and edit sheet:
   2. Each pixel is bucketed to its nearest palette colour in CIELAB.
   3. The biggest bucket wins.
   - `readColor`, `detectFromImage(im, fx, fy)`.
-- Photos are shrunk to 600px JPEG at quality 0.7 and stored inside the piece (`img`). About 50 KB each. localStorage caps at about 5 MB, so photos are the storage limit.
+- Photos are shrunk to 600px JPEG at quality 0.7, about 50 KB each. Since Dec 2026 they are stored in IndexedDB (`wd1_photos`), not localStorage, so they no longer hit the 5 MB cap. See CLAUDE.md, "Saved data".
 
-## Piece shape
+### Piece shape
 `{id, base, n, slot, c, hex?, form:[1..3], fit, price, img?, wears:[dates], added, stype?, bk?}`. Wishlist items may also carry `links:[{store,label,price,url}]`.
 
-## Known gaps and risks
+### Known gaps and risks
 - Everything lives in one browser's localStorage. There is no account and no sync, so clearing Safari data erases the closet. Backup is manual.
-- Photos fill storage fast. A real app needs file storage (IndexedDB now, cloud storage later).
+- Photos are in IndexedDB now. Cloud storage comes with sign-in later.
+- The app has a manifest, Home Screen icon, iPhone splash screens and a service worker, so it opens offline. The service worker fetches the page fresh when online, so new versions still arrive on the next open.
 - The camera scanner has not been tested on many phones.
 - Menswear only. Women's pieces (dresses, skirts, heels) are not modelled.
 - No background removal on photos.
 - No weather or calendar link. Season is picked by hand.
 
-## Next steps
+### Next steps
 See `docs/PROMPTS.md` for the three starter prompts, and the vault note `Projects/Software/App Research/Wardrobe.md` for the market research, gap list and phased build plan.
