@@ -59,6 +59,15 @@ test('a photo that fails to save stays inline, so nothing is lost', async () => 
   assert.deepEqual(plain(r.state.closet), closet());
 });
 
+test('a store that keeps photos inline saves them in the list and reports success', async () => {
+  const kv = memoryKV(webSeed()), inline: PhotoStore = { ...memoryPhotos(), inline: true, put: async () => { throw new Error('never called'); } };
+  const repo = createRepo(kv, inline);
+  const { state } = await repo.load();
+  const r = await repo.save(state);
+  assert.deepEqual(r, { ok: true, photosOk: true });
+  assert.ok(kv.data.closet.includes(img(1)) && kv.data.closet.includes(img(3)), 'photos stay in the saved list');
+});
+
 test('a photo that reads back wrong is not trusted', async () => {
   const kv = memoryKV(webSeed()), ph = memoryPhotos();
   const corrupt: PhotoStore = { ...ph, dataUrl: async (id) => (id === 'a5' ? 'data:image/jpeg;base64,AAAA' : ph.dataUrl(id)) };

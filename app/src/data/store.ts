@@ -16,6 +16,8 @@ export interface PhotoStore {
   put(id: string, dataUrl: string): Promise<string>;
   dataUrl(id: string): Promise<string | null>;
   remove(id: string): Promise<void>;
+  /** True when photos stay inside the saved lists (the web build, until phase 6). */
+  inline?: boolean;
 }
 
 export type SaveResult = { ok: boolean; photosOk: boolean };
@@ -34,6 +36,7 @@ export function createRepo(kv: KV, photos: PhotoStore) {
   });
 
   async function syncPhotos(s: State): Promise<boolean> {
+    if (photos.inline) return true; // this store keeps photos in the lists on purpose; nothing to move
     if (!photosUp) return false;
     let ok = true;
     for (const p of items(s)) {

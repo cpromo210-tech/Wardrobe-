@@ -10,4 +10,4 @@ export const kv: KV = {
 // shortcut: web photos stay inline in the lists (memory store reports nothing saved, so save() keeps them inline).
 // Upgrade to the IndexedDB wd1_photos store before the web version replaces the live link (phase 6).
 const mem = memoryPhotos();
-export const photos = { ...mem, put: async () => { throw new Error('web photos stay inline'); } };
+export const photos = { ...mem, inline: true };
