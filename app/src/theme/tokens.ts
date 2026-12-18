@@ -42,7 +42,7 @@ export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32, xxxl: 48 }
 
 export const radius = { sm: 10, md: 14, lg: 22, pill: 999 } as const;
 
-export const size = { tap: 44, tabBar: 64, icon: 22, hairline: 1, tile: 160, swatch: 28, grabber: 36, blur: 40, readable: 300 } as const;
+export const size = { tap: 44, tabBar: 64, icon: 22, hairline: 1, tile: 160, swatch: 28, grabber: 36, blur: 40, readable: 300, swatchSm: 16, swatchMd: 20, swatchLg: 38, thumb: 64, strip: 96 } as const;
 
 // Springs, not tweens. Values are Reanimated withSpring configs.
 export const motion = {

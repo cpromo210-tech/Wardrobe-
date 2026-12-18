@@ -11,15 +11,16 @@ export function Swatch({ c, hex, px = size.swatch }: { c: string; hex?: string; 
 }
 
 /** A piece in a grid: photo if there is one, else its colour. */
-export function Tile({ p, sub, onPress }: { p: Piece; sub?: string; onPress: () => void }) {
+export function Tile({ p, sub, foot, onPress }: { p: Piece; sub?: string; foot?: { text: string; tone: 'new' | 'idle' | 'ok' }; onPress: () => void }) {
   return (
-    <Press onPress={onPress} feedback="select" accessibilityLabel={(p.n || p.c) + (sub ? ', ' + sub : '')} style={s.tile}>
+    <Press onPress={onPress} feedback="select" accessibilityLabel={(p.n || p.c) + (sub ? ', ' + sub : '') + (foot ? ', ' + foot.text : '')} style={s.tile}>
       <View style={[s.media, !p.img && { backgroundColor: p.hex || CO[p.c]?.h || color.card2 }]}>
         {p.img ? <Image source={{ uri: p.img }} style={s.img} accessibilityIgnoresInvertColors /> : null}
       </View>
       <View style={s.body}>
         <T v="label" w="semibold" numberOfLines={1}>{p.n || p.c}</T>
         {sub ? <T v="caption" tone="mid" numberOfLines={1}>{sub}</T> : null}
+        {foot ? <T v="caption" w="semibold" tone={foot.tone === 'idle' ? 'warn' : foot.tone === 'new' ? 'sand' : 'mid'} numberOfLines={1}>{foot.text}</T> : null}
       </View>
     </Press>
   );
