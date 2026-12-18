@@ -24,7 +24,8 @@
     "scheme": "wardrobe",
     "backgroundColor": "#000000",
     "plugins": [
-      "expo-router"
+      "expo-router",
+      "expo-sharing"
     ],
     "experiments": {
       "typedRoutes": true
