@@ -4,6 +4,16 @@ Whose turn it is: run the turn command in AGENTS.md with `status`.
 
 Each entry: date, tool, branch, what got done, what is half-done, exact next step, anything broken, commands to verify.
 
+## 2026-12-18 Claude Code, branch claude/expo-rebuild (Phase 2 of the Expo rebuild: data)
+- Done: `app/src/data/`. Same wd1 keys and shapes as the web app (`model.ts`). `store.ts` loads and saves: lists without photos, photos in a photo store by piece id. A photo leaves the saved list only after the store reads it back identical; if not, it stays inline and nothing is lost. Photos of deleted pieces are removed on the next open (so Undo works), and never when a saved list failed to read.
+- Phone: `backend.ts` saves each key as a JSON file (temp file, then swap) and photos as image files. Web: `backend.web.ts` uses the live app's localStorage keys.
+- Backup: `backup.ts` makes the exact web app file (same key order, photos inline) and checks restores: 80 MB file cap, 4 MB photo cap, only jpeg/png/webp data photos, only http(s) links, repairs missing or repeated ids. `backupFile.ts` saves through the share sheet and restores from Files.
+- Temporary home screen shows counts plus Backup save and restore, with loading, empty and error states. Phase 3 replaces it.
+- Tests: `app/tests/data.test.ts` (17), including golden tests that trade backup files both ways with index.html in jsdom, and the new app's backup file is byte-for-byte the web app's. Seven deliberate breaks were all caught.
+- Half-done (by design): the web build keeps photos inline (`shortcut:` in backend.web.ts), and web Backup buttons are untested. Both are phase 6, before the web version could replace the live link.
+- Not checked: restore on a real iPhone in Expo Go. Next step: Nate tries Restore with a real backup file, then Phase 3 (component kit and tab shell) on his OK.
+- Verify: `npm test` at the root (47 + 26 pass). In app/: `npx tsc --noEmit`, `npx expo start`.
+
 ## 2026-12-16 Claude Code, branch claude/expo-rebuild: one folder, one branch, take turns
 - Done: Nate wants Claude Code, Codex and Antigravity to take turns in this folder, like Sunrush. `AGENTS.md` now uses one shared turn command in place of the STATUS line and separate branches. Not pushed yet: waits for Nate, like the Phase 1 work below.
 - No app code changed. Older notes below may still mention the STATUS line. Ignore that part.
