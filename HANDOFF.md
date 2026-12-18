@@ -4,6 +4,15 @@ Whose turn it is: run the turn command in AGENTS.md with `status`.
 
 Each entry: date, tool, branch, what got done, what is half-done, exact next step, anything broken, commands to verify.
 
+## 2026-12-18 Claude Code, branch claude/expo-rebuild (Phase 3 of the Expo rebuild: component kit and tab shell)
+- Done: `app/src/ui/` kit. Press (spring scale 0.97 plus haptic, fades when reduced motion is on), T (text from tokens), Button, Card, Chip, Segmented (instant, no slide), Tile, Swatch (outlined, so black shows on black), Header, Loading/Empty/ErrorState, Sheet (drag or flick down to close, friction when dragged up, fades with reduced motion), toast() with Undo and red errors, and the floating glass TabBar (active tab is a light pill with label, it springs to size).
+- Shell: `app/src/app/(tabs)/` with Closet (grid, piece sheet, remove with Undo), Outfits (season control, saved), Shop and Fit (marked as coming in phase 4), More (Backup save and restore). `ClosetContext` saves on every change and shows a red toast if a save fails. `screens/Screen.tsx` gives every tab its loading and error states.
+- Packages: reanimated, worklets, gesture handler (v3 hooks API: usePanGesture), haptics, blur, and react-native-svg (added to draw the web app's lucide icons; not on the first approved list).
+- Tests: `style.test.ts` fails on any hardcoded colour or size outside tokens.ts, any tab without the Screen frame, and any bare Pressable. `kit.test.ts` checks the season filter and kind names against the web app. Root `npm test`: 47 + 32 pass.
+- Checked in the web build at 390x844: empty state, grid, sheet, remove then Undo (order and save restored), season saved, More.
+- Not checked: Expo Go on a real iPhone (haptics, blur and drag feel only show there). Sheet content does not scroll yet; phase 4 adds that where a sheet gets long.
+- Next step: Nate tries it in Expo Go, then Phase 4 (the five screens at full feature parity, using tests/app.test.js as the checklist).
+
 ## 2026-12-18 Claude Code, branch claude/expo-rebuild (Phase 2 of the Expo rebuild: data)
 - Done: `app/src/data/`. Same wd1 keys and shapes as the web app (`model.ts`). `store.ts` loads and saves: lists without photos, photos in a photo store by piece id. A photo leaves the saved list only after the store reads it back identical; if not, it stays inline and nothing is lost. Photos of deleted pieces are removed on the next open (so Undo works), and never when a saved list failed to read.
 - Phone: `backend.ts` saves each key as a JSON file (temp file, then swap) and photos as image files. Web: `backend.web.ts` uses the live app's localStorage keys.
