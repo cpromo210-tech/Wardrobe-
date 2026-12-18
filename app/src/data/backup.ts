@@ -44,6 +44,12 @@ export function parseBackup(text: string, current?: State): Parsed {
     if (p.url !== undefined && !(typeof p.url === 'string' && /^https?:\/\//i.test(p.url))) {
       delete p.url; dropped.push('link on ' + (p.n || 'a piece'));
     }
+    if (p.links !== undefined) { // wishlist shop links: keep only web links
+      const all = Array.isArray(p.links) ? p.links : [];
+      const ok = all.filter((l): l is Record<string, unknown> => isObj(l) && typeof l.url === 'string' && /^https?:\/\//i.test(l.url));
+      if (ok.length !== all.length || !Array.isArray(p.links)) dropped.push('link on ' + (p.n || 'a piece'));
+      p.links = ok;
+    }
     return p;
   };
   const list = (x: unknown) => (Array.isArray(x) ? x.slice(0, LIMITS.pieces).map(piece).filter((p): p is Piece => !!p) : []);

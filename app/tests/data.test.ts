@@ -148,7 +148,8 @@ test('restore drops unsafe links and fake photos, and repairs broken pieces', ()
       { n: 'No id', slot: 'shoe', c: 'black', form: [2] },
       'junk', null,
     ],
-    wish: [{ id: 'w', n: 'Coat', slot: 'layer', c: 'navy', form: [2], url: 'javascript:alert(1)' }, { id: 'w2', n: 'Good', slot: 'layer', c: 'navy', form: [2], url: 'HTTPS://ok.example' }],
+    wish: [{ id: 'w', n: 'Coat', slot: 'layer', c: 'navy', form: [2], url: 'javascript:alert(1)' }, { id: 'w2', n: 'Good', slot: 'layer', c: 'navy', form: [2], url: 'HTTPS://ok.example',
+      links: [{ store: 'Ok', url: 'https://shop.example' }, { store: 'Bad', url: 'javascript:alert(2)' }, 'junk'] }],
     fav: ['a|b|c|-|-', 5], season: 'winter', meas: { chest: 40, waist: 'x' },
   }), { shoeFilter: 'loafer' } as never);
   const ids = r.state.closet.map((p) => p.id);
@@ -159,7 +160,8 @@ test('restore drops unsafe links and fake photos, and repairs broken pieces', ()
   assert.equal(r.state.wish[0].url, undefined); assert.equal(r.state.wish[1].url, 'HTTPS://ok.example');
   assert.deepEqual(r.state.fav, ['a|b|c|-|-']); assert.equal(r.state.season, 'all'); assert.deepEqual(r.state.meas, { chest: 40 });
   assert.equal(r.state.shoeFilter, 'loafer');
-  assert.equal(r.dropped.length, 3);
+  assert.deepEqual(r.state.wish[1].links, [{ store: 'Ok', url: 'https://shop.example' }], 'bad shop links removed');
+  assert.equal(r.dropped.length, 4);
 });
 
 test('old backups from before photos still restore', () => {
