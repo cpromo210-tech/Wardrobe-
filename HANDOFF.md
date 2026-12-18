@@ -4,6 +4,16 @@ Whose turn it is: run the turn command in AGENTS.md with `status`.
 
 Each entry: date, tool, branch, what got done, what is half-done, exact next step, anything broken, commands to verify.
 
+## 2026-12-18 Claude Code, branch claude/expo-rebuild (Phase 5 of the Expo rebuild: Add sheet, camera, colour reading, edit)
+- Done: `app/src/engine/draft.ts` holds the sheet's rules (basics, kinds, fit, colour by hand or from a photo, the live +N box, duplicate warning, names, edit save, spot reading). `app/src/screens/AddSheet.tsx` is the Add / Edit / "Should I buy it?" sheet, opened with openAdd() or openEdit() from any tab. `Scanner.tsx` is the live camera: it reads the colour under the circle about every 0.7 s, and the shutter keeps the photo.
+- Photos: `app/src/data/photo.ts` picks a photo, squeezes a copy to 140x140 to read the colour (jpeg-js decodes it), and saves a 600px JPEG at 0.7, the same as the web app.
+- Packages: expo-camera, expo-image-picker and expo-image-manipulator (official Expo), plus jpeg-js (small, pure JavaScript, because phones have no built-in way to read a photo's pixels). Permission text is in app.json.
+- Entry points: a floating + button on Closet and Outfits, "Add your first piece" on an empty closet, a tap on a piece (Edit), and "Should I buy it?" in Shop. The sheet scrolls; only its top bar drags it closed.
+- Tests: `app/tests/draft.test.ts` (6) drives the web sheet in jsdom with a fake canvas, so the web app's own photo reader runs on the same pixels. Eight deliberate breaks, all caught after adding two missing cases. Root `npm test`: 47 + 51 pass.
+- Checked in the web build at 390x844, with a made-up navy test photo: the photo reads Navy, a tap on its white corner reads White, add saves the photo (22 KB) and colour, and Edit saves.
+- Fixed along the way: the spot tap had no position on web, and web showed a false "Photo not saved" warning.
+- Not checked: the live camera (the browser pane has no camera) and anything on a real iPhone. Next step: Nate tries it in Expo Go, then Phase 6 on his OK.
+
 ## 2026-12-18 Claude Code, branch claude/expo-rebuild (Phase 4 of the Expo rebuild: the five tabs at parity)
 - Done: `app/src/engine/content.ts` (basics, care, sales, brands, sizes, measurements, stores, rules) is generated from index.html by `app/scripts/gen-content.cjs`; rerun it if the web app's content changes. `app/src/engine/wardrobe.ts` holds every screen rule and action as plain functions (today's pick, cost per wear, next buy, gains, bought, wishlist, fit check, sizes, colour verdict, care status).
 - Screens: Closet (today's pick, Wore it with Undo, shuffle, save, stats, slot filters, wear lines, see a piece's outfits, delete with Undo), Outfits (formality, saved, weather and piece filters, 40 at a time), Shop (next buy, wishlist, basics, sales, stores), Fit (measurements, fit check, sizes by brand, colour guide), More (care log, rules, backup, shopping log).
