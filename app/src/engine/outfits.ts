@@ -108,3 +108,13 @@ export function pieces(o: Outfit): Piece[] {
   if (o.belt) a.push(o.belt);
   return a;
 }
+
+export const SLOT: Record<string, string> = { top: 'Top', bottom: 'Bottom', shoe: 'Shoes', layer: 'Layer', belt: 'Belt' };
+
+/** Short kind name, like the web app's kindOf. */
+export const kindOf = (p: Piece) =>
+  p.stype && SHOES[p.stype] ? SHOES[p.stype].n : p.slot === 'bottom' ? BOTTOMS[bottomKind(p) as BottomKind] : SLOT[p.slot] ?? p.slot;
+
+/** Season filter, like the web app's seasonF: hot drops layers except the cardigan, cool needs a layer. */
+export const seasonFilter = (all: Outfit[], season: string) =>
+  season === 'hot' ? all.filter((o) => !o.layer || o.layer.base === 'b13') : season === 'cool' ? all.filter((o) => o.layer) : all;
