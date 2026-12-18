@@ -27,7 +27,7 @@ test('no hardcoded sizes, spacing or radii outside tokens (0 and 1 allowed)', ()
 test('every tab screen uses the shared Screen frame (loading and error states)', () => {
   const tabs = path.join(root, 'app', '(tabs)');
   for (const f of fs.readdirSync(tabs).filter((n) => !n.startsWith('_'))) {
-    assert.match(fs.readFileSync(path.join(tabs, f), 'utf8'), /<Screen>/, f);
+    assert.match(fs.readFileSync(path.join(tabs, f), 'utf8'), /<Screen[\s>]/, f);
   }
 });
 

@@ -1,6 +1,6 @@
 // Bottom sheet: drag down or flick to close, springs that can be caught mid-way, fades only with reduced motion.
 import { useEffect, useState } from 'react';
-import { Modal, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Modal, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { interpolate, useAnimatedStyle, useReducedMotion, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,7 +10,8 @@ import { Icon } from './Icon.tsx';
 import { Press } from './Press.tsx';
 import { T } from './Text.tsx';
 
-export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode }) {
+/** With scroll, the content scrolls and only the top bar drags the sheet, so the two gestures never fight. */
+export function Sheet({ open, onClose, title, children, scroll }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode; scroll?: boolean }) {
   const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const reduce = useReducedMotion();
@@ -50,21 +51,36 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
   const scrimA = useAnimatedStyle(() => ({ opacity: fade.value * interpolate(y.value, [0, height], [1, 0], 'clamp') }));
 
   if (!shown) return null;
+  const top = (
+    <View style={[s.top, !scroll && s.topFlat]}>
+      <View style={s.grab} />
+      <View style={s.head}>
+        <T v="title" w="bold" accessibilityRole="header" style={s.flex}>{title}</T>
+        <Press onPress={() => hide()} accessibilityLabel="Close" feedback="select" style={s.close}><Icon name="x" px={18} /></Press>
+      </View>
+    </View>
+  );
   return (
     <Modal transparent visible statusBarTranslucent onRequestClose={() => hide()} animationType="none">
       <Animated.View style={[StyleSheet.absoluteFill, s.scrim, scrimA]}>
         <Pressable style={StyleSheet.absoluteFill} onPress={() => hide()} accessibilityLabel="Close" accessibilityRole="button" />
       </Animated.View>
-      <GestureDetector gesture={pan}>
-        <Animated.View accessibilityViewIsModal style={[s.sheet, { paddingBottom: insets.bottom + space.lg, maxHeight: height - insets.top - space.xl }, sheetA]}>
-          <View style={s.grab} />
-          <View style={s.head}>
-            <T v="title" w="bold" accessibilityRole="header" style={s.flex}>{title}</T>
-            <Press onPress={() => hide()} accessibilityLabel="Close" feedback="select" style={s.close}><Icon name="x" px={18} /></Press>
-          </View>
-          {children}
+      {scroll ? (
+        <Animated.View accessibilityViewIsModal style={[s.sheet, s.tall, { maxHeight: height - insets.top - space.xl }, sheetA]}>
+          <GestureDetector gesture={pan}>{top}</GestureDetector>
+          <ScrollView keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets showsVerticalScrollIndicator={false}
+            contentContainerStyle={[s.body, { paddingBottom: insets.bottom + space.xl }]}>
+            {children}
+          </ScrollView>
         </Animated.View>
-      </GestureDetector>
+      ) : (
+        <GestureDetector gesture={pan}>
+          <Animated.View accessibilityViewIsModal style={[s.sheet, { paddingBottom: insets.bottom + space.lg, maxHeight: height - insets.top - space.xl }, sheetA]}>
+            {top}
+            {children}
+          </Animated.View>
+        </GestureDetector>
+      )}
     </Modal>
   );
 }
@@ -72,6 +88,10 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
 const s = StyleSheet.create({
   scrim: { backgroundColor: color.scrim },
   sheet: { position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: color.card, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, borderWidth: size.hairline, borderColor: color.line2, paddingHorizontal: space.xl, gap: space.lg },
+  tall: { paddingHorizontal: 0, gap: 0 },
+  top: { gap: space.lg, paddingHorizontal: space.xl, paddingBottom: space.md },
+  topFlat: { paddingHorizontal: 0, paddingBottom: 0 },
+  body: { paddingHorizontal: space.xl, gap: space.lg },
   grab: { alignSelf: 'center', width: size.grabber, height: space.xs, borderRadius: radius.pill, backgroundColor: color.line2, marginTop: space.sm },
   head: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   flex: { flex: 1 },

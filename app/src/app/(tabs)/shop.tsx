@@ -6,9 +6,10 @@ import { CO } from '../../engine/color.ts';
 import { BASICS, SALE, SHOPS, STORES } from '../../engine/content.ts';
 import { SLOT, type Piece } from '../../engine/outfits.ts';
 import { bought, cap, gainOf, nextBuy, plural, sent, wishBasic, wishBuy, wishRemove } from '../../engine/wardrobe.ts';
+import { openAdd } from '../../screens/AddSheet.tsx';
 import { Screen } from '../../screens/Screen.tsx';
 import { color, radius, size, space } from '../../theme/tokens.ts';
-import { Button, Card, Chip, ChipRow, Header, haptic, Links, Note, Pill, Row, Section, Swatch, T, toast } from '../../ui';
+import { Button, Card, Chip, ChipRow, Header, haptic, Icon, Links, Note, Pill, Press, Row, Section, Swatch, T, toast } from '../../ui';
 
 type Sub = 'next' | 'wish' | 'basics' | 'sales' | 'stores';
 type WishPiece = Piece & { links?: { store: string; price?: string; url: string }[]; url?: string; store?: string };
@@ -45,6 +46,13 @@ export default function Shop() {
         <View style={st.pad}>
           {sub === 'next' ? (
             <>
+              <Press onPress={() => openAdd('check')} accessibilityRole="button" accessibilityLabel="Should I buy it? Scan a piece in a store to see how many outfits it adds." scaleTo={0.98}>
+                <Card style={st.check}>
+                  <View style={st.round}><Icon name="scan" px={20} tint={color.ink} /></View>
+                  <View style={st.flex}><T w="semibold">Should I buy it?</T><T v="label" tone="mid">In a store? Scan it and see how many outfits it adds.</T></View>
+                  <Icon name="right" px={18} tint={color.mid} />
+                </Card>
+              </Press>
               {!s.closet.length ? <Note title="Nothing to rank yet">Add a few pieces first and this ranks your next move.</Note> : null}
               {ranked?.top.map((o, i) => (
                 <Card key={o.b.id + o.c}>
@@ -66,7 +74,6 @@ export default function Shop() {
               {ranked && ranked.zero.length && s.closet.length ? (
                 <Note title="Adds nothing yet">{ranked.zero.slice(0, 8).map((o) => o.b.n + ' in ' + o.c).join(', ') + '. Not bad pieces. They have nothing to pair with in your closet yet.'}</Note>
               ) : null}
-              <T v="caption" tone="mid">Scanning a piece in a store to see what it adds comes with the camera in the next phase.</T>
             </>
           ) : sub === 'wish' ? (
             !s.wish.length ? <Note title="Nothing saved yet">Save anything from Next buy or Basics.</Note> : (s.wish as WishPiece[]).map((p, i) => {
@@ -160,5 +167,7 @@ const st = StyleSheet.create({
   img: { width: '100%', height: '100%' },
   acts: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, alignItems: 'center' },
   group: { gap: space.sm },
+  check: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  round: { width: size.tap, height: size.tap, borderRadius: radius.pill, backgroundColor: color.sand, alignItems: 'center', justifyContent: 'center' },
   strike: { textDecorationLine: 'line-through' },
 });

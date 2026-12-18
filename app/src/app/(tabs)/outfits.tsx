@@ -5,9 +5,10 @@ import { useCloset } from '../../data/ClosetContext.tsx';
 import { today, type Season } from '../../data/model.ts';
 import { pieces, seasonFilter } from '../../engine/outfits.ts';
 import { plural, toggleFav, unwear, wear } from '../../engine/wardrobe.ts';
+import { openAdd } from '../../screens/AddSheet.tsx';
 import { Screen } from '../../screens/Screen.tsx';
 import { space } from '../../theme/tokens.ts';
-import { Button, Chip, ChipRow, Empty, Header, Note, OutfitCard, Segmented, T, toast } from '../../ui';
+import { Button, Chip, ChipRow, Empty, Fab, Header, Note, OutfitCard, Segmented, T, toast } from '../../ui';
 
 const FORMS: [string, string][] = [['all', 'All'], ['fav', 'Saved'], ['1', 'Casual'], ['2', 'Smart casual'], ['3', 'Dressy']];
 const MAX = 40;
@@ -18,7 +19,7 @@ export default function Outfits() {
   const [of, setOf] = useState('all');
 
   return (
-    <Screen>{(s) => {
+    <Screen fab={() => <Fab label="Add a piece" onPress={() => openAdd()} />}>{(s) => {
       let all = seasonFilter(outfits, s.season);
       const total = all.length;
       if (!outfits.length) return (

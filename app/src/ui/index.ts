@@ -11,5 +11,6 @@ export { Swatch, Tile } from './Tile.tsx';
 export { TabBar, TABS, TAB_BAR_SPACE } from './TabBar.tsx';
 export { toast, ToastHost } from './Toast.tsx';
 export { ColorPick } from './ColorPick.tsx';
+export { Fab } from './Fab.tsx';
 export { OutfitCard } from './OutfitCard.tsx';
 export { Field, Links, Note, openLink, Pill, Row, Section, Stats } from './Rows.tsx';
