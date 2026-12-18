@@ -4,6 +4,15 @@ Whose turn it is: run the turn command in AGENTS.md with `status`.
 
 Each entry: date, tool, branch, what got done, what is half-done, exact next step, anything broken, commands to verify.
 
+## 2026-12-18 Claude Code, branch claude/expo-rebuild (Phase 4 of the Expo rebuild: the five tabs at parity)
+- Done: `app/src/engine/content.ts` (basics, care, sales, brands, sizes, measurements, stores, rules) is generated from index.html by `app/scripts/gen-content.cjs`; rerun it if the web app's content changes. `app/src/engine/wardrobe.ts` holds every screen rule and action as plain functions (today's pick, cost per wear, next buy, gains, bought, wishlist, fit check, sizes, colour verdict, care status).
+- Screens: Closet (today's pick, Wore it with Undo, shuffle, save, stats, slot filters, wear lines, see a piece's outfits, delete with Undo), Outfits (formality, saved, weather and piece filters, 40 at a time), Shop (next buy, wishlist, basics, sales, stores), Fit (measurements, fit check, sizes by brand, colour guide), More (care log, rules, backup, shopping log).
+- Safety: links open only http(s). Restore now also drops unsafe wishlist shop links.
+- Tests: `app/tests/parity.test.ts` (12) taps through index.html in jsdom and requires the same saved data and text. Five deliberate breaks, all caught. Root `npm test`: 47 + 44 pass.
+- Checked in the web build at 390x844: every tab, I bought it (18 to 26 outfits, toast, log saved), colour guide verdict.
+- Waits for phase 5 (the Add sheet): edit piece, Add your first piece, and the in-store scan. The UI says so.
+- Not checked: Expo Go on a real iPhone. Next step: Nate tries it, then Phase 5 on his OK.
+
 ## 2026-12-18 Claude Code, branch claude/expo-rebuild (Phase 3 of the Expo rebuild: component kit and tab shell)
 - Done: `app/src/ui/` kit. Press (spring scale 0.97 plus haptic, fades when reduced motion is on), T (text from tokens), Button, Card, Chip, Segmented (instant, no slide), Tile, Swatch (outlined, so black shows on black), Header, Loading/Empty/ErrorState, Sheet (drag or flick down to close, friction when dragged up, fades with reduced motion), toast() with Undo and red errors, and the floating glass TabBar (active tab is a light pill with label, it springs to size).
 - Shell: `app/src/app/(tabs)/` with Closet (grid, piece sheet, remove with Undo), Outfits (season control, saved), Shop and Fit (marked as coming in phase 4), More (Backup save and restore). `ClosetContext` saves on every change and shows a red toast if a save fails. `screens/Screen.tsx` gives every tab its loading and error states.
