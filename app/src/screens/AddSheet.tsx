@@ -48,7 +48,10 @@ export function AddSheetHost() {
   async function choose() { const p = await choosePhoto().catch(() => null); if (p) usePhoto(p, null); }
   async function spot(e: GestureResponderEvent) {
     if (!d?.img || !dims || busy) return;
-    const { locationX: x, locationY: y } = e.nativeEvent;
+    // Phones give locationX; the web build gives a plain click with offsetX.
+    const ne = e.nativeEvent as GestureResponderEvent['nativeEvent'] & { offsetX?: number; offsetY?: number };
+    const x = ne.locationX ?? ne.offsetX, y = ne.locationY ?? ne.offsetY;
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return;
     setBusy(true);
     try {
       const r = await readPhoto(d.img, D.tapToPhoto(x, y, BOX.w, BOX.h, dims.w, dims.h));
