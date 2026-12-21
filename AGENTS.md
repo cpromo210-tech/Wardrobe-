@@ -82,7 +82,7 @@ Where these app notes say "commit to main when the owner says ship", read it as:
 Claude Code, Codex and Antigravity (Gemini) all open this same folder and work on the same branch, one at a time. Use your own name below: `claude`, `codex` or `gemini`. Reading and reviewing need no turn. Run the commands from the top folder of this project.
 
 Start, before any edit:
-1. `node ../../Documents/Codex/SharedTools/project-turn.mjs start codex`. If it is refused, stop and tell Nate who has the turn. Never break a lock.
+1. `node ../../Documents/Codex/SharedTools/project-turn.mjs start <your name>`. Your name is `claude`, `codex` or `gemini` (Antigravity uses `gemini`). If it is refused, stop and tell Nate who has the turn. Never break a lock.
 2. `git status`, then `git pull`. Unfinished changes you did not make belong to the last tool. Ask Nate before touching them.
 3. Read the top entry of `HANDOFF.md`, and the brief in `docs/briefs/` if there is one.
 4. Stay on the branch that is checked out, and do not make a second copy of the folder. Only if it is on `main`, make `work/<task>` and leave the folder on it.
@@ -91,7 +91,7 @@ Finish, every time, even if usage is about to run out:
 1. Run the tests. Say so plainly if something fails.
 2. Add a `HANDOFF.md` entry on top: date, tool, branch, what got done, what is half-done, exact next step, anything broken, commands to verify.
 3. Commit only your own files, in small commits with clear messages. Push the branch. Never push `main`.
-4. `node ../../Documents/Codex/SharedTools/project-turn.mjs finish codex`
+4. `node ../../Documents/Codex/SharedTools/project-turn.mjs finish <your name>`
 
 If a tool stopped without finishing, Nate reopens that tool and asks it to finish its turn. Cloud tools cannot see the turn: there, use your own branch and open a pull request.
 
