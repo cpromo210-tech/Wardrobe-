@@ -109,3 +109,9 @@ If a tool stopped without finishing, Nate reopens that tool and asks it to finis
 - Undo a bad merge with `git revert <commit>` (safe, keeps history). Look at any saved version with `git checkout <tag>`.
 - This laptop blocks pushes to `main` (a pre-push hook in each repo). When Nate has OK'd a merge: `ALLOW_MAIN_PUSH=1 git push origin main`. Never use that for anything else.
 - Cloud tools are not covered by the laptop block, so in the cloud: push your branch and open a pull request. Never push to `main`.
+
+## Two GitHub repos (Nate, 2026-12-22)
+
+- `origin` is **public** and runs the live page. Only finished work goes there, on `main`, after Nate's yes.
+- The remote named `backup` is the **private** repo `cpromo210-tech/wardrobe-backup`. Push every work branch there: `git push backup <branch>`. On this laptop a plain `git push` goes there too.
+- Never push a work branch to `origin`. Automatic jobs are off in the private copy.
