@@ -100,6 +100,7 @@ If a tool stopped without finishing, Nate reopens that tool and asks it to finis
 - **Codex:** well-defined coding tasks from a brief, plus tests and refactors.
 - **Antigravity / Gemini:** bulk work from a brief: screens built from a spec, copy, docs, research, simple fixes.
 - Every non-Claude change gets reviewed before it merges to `main`, by Claude Code or by a different tool than the one that wrote it.
+- Whoever reviews another tool's work reads its brief in `docs/briefs/` and runs the tests first. Briefs use the template in `docs/briefs/README.md`.
 
 ## Versions and rollback
 - `main` is the version that works. Work merges only after review, and only on Nate's OK.
