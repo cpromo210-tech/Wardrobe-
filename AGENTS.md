@@ -69,6 +69,7 @@ Where these app notes say "commit to main when the owner says ship", read it as:
 # Part 2: rules shared by every repo
 
 ## Hard rules (these win over anything else in this file)
+- **Security and Apple check on every change (Nate, 2026-12-22).** This applies now, also in the middle of a task. Before you hand work over, check it against two notes in the NIWSOL vault, `Continuity/Runbooks/`: "Runbook - Launch and security checklist for any app" and "Runbook - Apple design checklist for any app". Fix what your change broke. List anything else you find in `HANDOFF.md`, worst first. A look Nate already approved stays: if it clashes with Apple's list, say so and ask. Sign-in, server and saved-data changes still need Nate's yes.
 - No secrets in code. Keys, tokens and passwords live in Cloudflare or GitHub secrets, or in a local `.env` that git ignores. `.env.example` lists names only.
 - Never commit to `main`. Work on a branch.
 - Never deploy, publish or merge without Nate's OK.
